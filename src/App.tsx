@@ -211,6 +211,22 @@ function Footer() {
 }
 
 export default function App() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0);
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
+
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (!id) return;
@@ -237,5 +253,5 @@ export default function App() {
     return () => { observer.disconnect(); document.documentElement.classList.remove('has-reveal'); };
   }, []);
 
-  return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main"><Hero /><ProjectIndex /><WorkDetails /><About /><Experience /><Skills /><Education /><Contact /></main><Footer /></>;
+  return <><div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${scrollProgress})` }} /></div><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main"><Hero /><ProjectIndex /><WorkDetails /><About /><Experience /><Skills /><Education /><Contact /></main><Footer /></>;
 }
