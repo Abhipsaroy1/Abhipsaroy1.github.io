@@ -83,6 +83,7 @@ svg{display:block}
 .case-figure figcaption{color:#526b69}
 .mobile-hint{display:none}
 @media(max-width:620px){
+  .menu-button{width:44px;height:44px}
   .project-visual{aspect-ratio:auto;height:370px;display:flex;justify-content:flex-start;align-items:flex-start;overflow-x:auto;overflow-y:hidden}
   .project-visual svg{display:block;flex:none;width:635px;height:370px;max-width:none}
   .mobile-hint{display:inline}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { experience, profile, projects, skillGroups, type Project } from './content';
 import './styles.css';
 
@@ -111,11 +111,23 @@ function ProjectVisual({ kind }: { kind: Project['visual'] }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
   return <header className="site-header">
     <div className="header-inner container">
       <a className="brand" href="#top" onClick={close} aria-label="Abhipsa Roy Choudhury, back to top"><Mark /><span>Abhipsa <span className="brand-surname">Roy Choudhury</span></span></a>
-      <button className="menu-button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}><span /><span /></button>
+      <button ref={menuButtonRef} className="menu-button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}><span /><span /></button>
       <nav id="primary-navigation" className={open ? 'nav open' : 'nav'} aria-label="Primary navigation">
         <a href="#work" onClick={close}>Work</a><a href="#about" onClick={close}>About</a><a href="#experience" onClick={close}>Experience</a><a href="#contact" onClick={close}>Contact</a>
         <a className="nav-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab"><span>in</span><ArrowIcon diagonal /></a>
