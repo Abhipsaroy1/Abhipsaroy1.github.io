@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Abhipsa Roy Choudhury portfolio</title>
+  <desc id="desc">Building practical AI tools for engineering workflows.</desc>
+  <rect width="1200" height="630" fill="#071c29"/>
+  <g stroke="#477e80" stroke-opacity=".19"><path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200M100 0V630M200 0V630M300 0V630M400 0V630M500 0V630M600 0V630M700 0V630M800 0V630M900 0V630M1000 0V630M1100 0V630"/></g>
+  <g fill="none" stroke="#72d7c9" stroke-width="2" opacity=".7"><circle cx="960" cy="310" r="183"/><circle cx="960" cy="310" r="110"/><path d="M960 310 808 203M960 310l153-109M960 310l158 110M960 310 804 423"/></g>
+  <g fill="#0d3440" stroke="#72d7c9" stroke-width="2"><circle cx="808" cy="203" r="23"/><circle cx="1113" cy="201" r="23"/><circle cx="1118" cy="420" r="23"/><circle cx="804" cy="423" r="23"/><circle cx="960" cy="310" r="54"/></g>
+  <text x="72" y="110" fill="#82d8ca" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="5">PORTFOLIO / AI · DATA · SOFTWARE</text>
+  <text x="72" y="255" fill="#f6f8f4" font-family="Arial,sans-serif" font-size="68" font-weight="700">Abhipsa Roy</text>
+  <text x="72" y="330" fill="#f6f8f4" font-family="Arial,sans-serif" font-size="68" font-weight="700">Choudhury</text>
+  <text x="72" y="410" fill="#9fded4" font-family="Arial,sans-serif" font-size="30">Practical AI tools for engineering workflows.</text>
+  <path d="M72 515H630" stroke="#4a8a8a"/>
+  <text x="72" y="558" fill="#94babb" font-family="Arial,sans-serif" font-size="22">AI engineering  /  Data engineering  /  Software</text>
+</svg>
