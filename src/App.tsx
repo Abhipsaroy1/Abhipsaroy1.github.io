@@ -152,15 +152,16 @@ function Hero() {
   return <section className="hero" id="top" aria-labelledby="hero-heading">
     <div className="hero-inner container">
       <div className="hero-copy">
-        <div className="eyebrow hero-eyebrow"><span className="eyebrow-line" />AI ENGINEERING · DATA · SOFTWARE</div>
-        <h1 id="hero-heading">Building practical <em>AI tools</em> for engineering workflows<span className="period">.</span></h1>
-        <p className="hero-intro">I’m Abhipsa Roy Choudhury, a computer engineering master’s student focused on making complex systems more useful. I bring together AI workflows, data engineering, and software development with experience coordinating technical work across teams.</p>
+        <div className="eyebrow hero-eyebrow"><span className="eyebrow-line" />COMPUTER ENGINEERING · AI · DATA</div>
+        <h1 id="hero-heading">Abhipsa <em>Roy Choudhury</em><span className="period">.</span></h1>
+        <p className="hero-role">AI-assisted systems · Data engineering · Software development</p>
+        <p className="hero-intro">I’m a computer engineering master’s student in Germany. I work on AI-assisted modeling tools and data workflows, with experience in software development, validation, and technical project coordination.</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#work">View projects <ArrowIcon /></a>
           <a className="button button-outline" href="./Abhipsa_Roy_Choudhury_Resume.pdf" download="Abhipsa_Roy_Choudhury_Resume.pdf">Download résumé <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3v9m-4-4 4 4 4-4M4 13v4h12v-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
           <a className="hero-contact" href="#contact">Contact me <ArrowIcon diagonal /></a>
         </div>
-        <p className="hero-location"><span className="location-dot" /><span>{profile.location}</span></p>
+        <p className="hero-location"><span className="location-dot" /><span>{profile.location}</span><span className="hero-socials"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={`mailto:${profile.email}`}>Email</a></span></p>
       </div>
       <div className="hero-portrait">
         <img src="./images/abhipsa-roy-choudhury.png" alt="Abhipsa Roy Choudhury" width="1254" height="1254" fetchPriority="high" />
