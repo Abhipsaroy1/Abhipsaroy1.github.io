@@ -206,23 +206,17 @@ function ProjectIndex() {
   </section>;
 }
 
-function DetailCard({ label, value }: { label: string; value: string }) {
-  return <section className="project-detail-card"><h2>{label}</h2><p>{value}</p></section>;
+function Detail({ label, value }: { label: string; value: string }) {
+  return <div className="detail"><h4>{label}</h4><p>{value}</p></div>;
 }
 
 function CaseStudy({ project }: { project: Project }) {
   return <article className="case-study" id={project.id} aria-labelledby={`${project.id}-title`}>
     <div className="case-study-top reveal"><div><span className="case-number">CASE STUDY {project.number} / {String(projects.length).padStart(2, '0')}</span><h1 id={`${project.id}-title`}>{project.title}</h1><p>{project.summary}</p></div><div className="case-tags" aria-label="Technologies">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     <figure className="case-figure reveal"><ProjectVisual kind={project.visual} /><figcaption>{project.visual === 'unsupervised' ? 'Exploratory PCA view of a six-cluster K-means experiment from the case study.' : `Conceptual diagram of the project workflow · ${project.visual === 'network' ? 'Topology schematic' : 'Not a product screenshot'}`}<span className="mobile-hint">{project.visual === 'unsupervised' ? '' : ' · Scroll or swipe to explore diagram'}</span></figcaption></figure>
-    <div className="project-details reveal">
-      <p className="project-overview">{project.overview}</p>
-      <div className="project-detail-pair"><DetailCard label="Problem" value={project.problem} /><DetailCard label="Architecture" value={project.architecture} /></div>
-      <section className="project-feature-list"><h2>Key Features</h2><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></section>
-      <div className="project-detail-pair"><DetailCard label="Challenge" value={project.challenge} /><DetailCard label="Solution" value={project.solution} /></div>
-      {project.link && <a className="project-source-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}<ArrowIcon diagonal /></a>}
-    </div>
-    {project.visual === 'ais' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label="Reconstructed voyage legs table; scroll horizontally on small screens" tabIndex={0}><img src="./images/voyage-reconstructed-legs.jpg" width="1043" height="563" alt="Sample table of reconstructed port-to-port voyages, with origin, destination, start and stop times, and calculated transit durations" loading="lazy" /></div><figcaption>A sample of the reconstructed voyage legs and transit durations from the project presentation.<span className="mobile-hint"> Scroll or swipe to explore the table.</span></figcaption></figure>}
     {project.visual === 'network' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label="Measured routing throughput chart; scroll horizontally on small screens" tabIndex={0}><img src="./images/network-routing-throughput.png" width="1800" height="960" alt="Bar chart of aggregate throughput for shortest-path, two-level, and ECMP routing in six Mininet traffic scenarios. Two-level routing leads clearly in scenario F; ECMP leads in scenarios B, C, and D." loading="lazy" /></div><figcaption>Measured aggregate throughput in the <a href="https://github.com/Abhipsaroy1/Advanced-Networked-System/blob/main/lab2/results/ANS%20Lab2.pdf" target="_blank" rel="noopener noreferrer">repository’s Mininet lab report</a>. In the structured 16-flow scenario F, two-level routing averaged 155.60 Mbps, compared with 74.81 Mbps for ECMP and 50.50 Mbps for shortest path.<span className="mobile-hint"> Scroll or swipe to explore the chart.</span></figcaption></figure>}
+    <div className="case-body reveal"><div className="case-sticky"><span className="case-label">THE STORY</span><p>From problem<br />to practice<span>.</span></p>{project.link && <a className="text-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}<ArrowIcon diagonal /></a>}</div><div className="detail-grid"><div className="detail detail-intro"><p>{project.overview}</p></div><Detail label="Problem" value={project.problem} /><Detail label="Architecture" value={project.architecture} /><div className="detail detail-features"><h4>Key Features</h4><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div><Detail label="Challenge" value={project.challenge} /><Detail label="Solution" value={project.solution} /></div></div>
+    {project.visual === 'ais' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label="Reconstructed voyage legs table; scroll horizontally on small screens" tabIndex={0}><img src="./images/voyage-reconstructed-legs.jpg" width="1043" height="563" alt="Sample table of reconstructed port-to-port voyages, with origin, destination, start and stop times, and calculated transit durations" loading="lazy" /></div><figcaption>A sample of the reconstructed voyage legs and transit durations from the project presentation.<span className="mobile-hint"> Scroll or swipe to explore the table.</span></figcaption></figure>}
   </article>;
 }
 
