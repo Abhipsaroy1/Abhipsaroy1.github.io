@@ -4,13 +4,15 @@ export type Project = {
   category: string;
   title: string;
   summary: string;
-  visual: 'syspilot' | 'ais' | 'stl' | 'network';
+  visual: 'syspilot' | 'ais' | 'unsupervised' | 'stl' | 'network';
   tags: string[];
+  overview: string;
   problem: string;
-  approach: string;
-  contribution: string;
-  result: string;
-  limitation: string;
+  architecture: string;
+  features: string[];
+  challenge: string;
+  solution: string;
+  cardImage?: { src: string; alt: string };
   link?: { label: string; url: string };
 };
 
@@ -28,14 +30,21 @@ export const projects: Project[] = [
     number: '01',
     category: 'AI agents · Model-based engineering',
     title: 'SysPilot',
-    summary: 'A VS Code assistant that turns natural-language intent into editable SysML v2 models.',
+    summary: 'A VS Code assistant for creating and refining SysML v2 models with AI.',
     visual: 'syspilot',
     tags: ['SysML v2', 'VS Code', 'MCP', 'Prompt engineering'],
-    problem: 'Creating and revising engineering models in SysML v2 requires both domain knowledge and careful syntax. The project group explored how an assistant could shorten the path from an engineer’s request to a model that can be checked in the editor.',
-    approach: 'The team connected specialized prompts, an agent workflow, MCP tools, and SysIDE diagnostics in a VS Code based assistant. The wider system included multiple model generators and validation features.',
-    contribution: 'I served as project manager and was a primary contributor to inline chat, SysML reference and agent prompts, and prompts for requirements, sequence, analysis, trade-off, and calculation models. MCP integration was shared work; JSON-based generation was a joint proof of concept.',
-    result: 'The prototype demonstrated a guided modeling workflow that could generate and edit SysML v2 artifacts inside the engineering environment.',
-    limitation: 'This was a project-group prototype. The full agent workflow and broader generator set were team efforts. Generated output still needed human review, and no production deployment or measured time savings are claimed.',
+    cardImage: { src: './images/Syspilot.png', alt: 'SysPilot extension, SysML v2 editor, and assistant sidebar in VS Code' },
+    overview: 'SysPilot is an AI-assisted modeling platform for Model-Based Systems Engineering. As project manager, I helped design inline chat and prompts for SysML v2 reference, requirements, sequence, analysis, trade-off, and calculation workflows. The wider agent and MCP integration were team efforts.',
+    problem: 'Manual SysML v2 modeling takes time and can produce inconsistent or invalid models during repeated edits.',
+    architecture: 'A VS Code extension connects the assistant to an agent, local file tools, and an MCP server with model-specific generators. SysIDE supplies language support, diagnostics, and visualization.',
+    features: [
+      'Create, edit, delete, and explain SysML v2 models through in-editor chat.',
+      'Generate requirements, activity, sequence, structure, state, use case, verification, analysis, calculation, trade-off, and view models.',
+      'Use PDF input, inline assistance, session history, and configurable settings.',
+      'Inspect agent actions and check generated models with SysIDE validation and visualization.',
+    ],
+    challenge: 'AI-generated models can be inaccurate or inconsistent, and model quality depends on domain context and engineer review.',
+    solution: 'Model-specific prompts and MCP tools guide generation while editor diagnostics support iterative correction. The project remains a prototype whose output needs human review.',
   },
   {
     id: 'ais',
@@ -45,39 +54,78 @@ export const projects: Project[] = [
     summary: 'Turning raw vessel messages into clean, port-to-port voyage legs ready for analysis.',
     visual: 'ais',
     tags: ['Python', 'pandas', 'Data cleaning', 'AIS'],
-    problem: 'Raw AIS messages describe vessel positions, but do not directly form reliable voyage records. Port data, duplicate or irregular messages, and trip boundaries must be handled before transit times can be analyzed.',
-    approach: 'Processed approximately one million AIS messages across 15 vessel IDs, normalized port names, grouped records by vessel and time, reconstructed port-to-port legs, and calculated transit durations.',
-    contribution: 'Built the data preparation and voyage reconstruction pipeline documented in the project report.',
-    result: 'Produced structured voyage legs and duration fields that can serve as inputs for later ETA analysis.',
-    limitation: 'This phase prepared data. It did not train an ETA prediction model or establish any improvement in prediction accuracy.',
+    overview: 'I built a data preparation and voyage reconstruction pipeline that turns approximately one million AIS messages across 15 vessel IDs into structured origin-to-destination legs. The resulting data is a foundation for later ETA analysis.',
+    problem: 'Raw vessel positions do not directly reveal reliable port calls, trip boundaries, or transit times.',
+    architecture: 'A Python and pandas pipeline joins AIS and port-reference data, validates vessel IDs, timestamps, and positions, standardizes port names with FuzzyWuzzy and spaCy, then orders records by vessel and time.',
+    features: [
+      'Clean duplicate, invalid, and irregular AIS records before analysis.',
+      'Normalize incomplete or inconsistent port labels against reference data.',
+      'Identify consecutive port calls for each vessel and reconstruct voyage legs.',
+      'Calculate origin and destination times and transit duration for each leg.',
+    ],
+    challenge: 'High-volume tracking data and inconsistent port labels made it difficult to locate trustworthy voyage boundaries.',
+    solution: 'The pipeline produced one analysis-ready row per port-to-port leg, including transit duration. ETA prediction was planned as future work; no predictive model was trained in this phase.',
+  },
+  {
+    id: 'unsupervised',
+    number: '03',
+    category: 'Data science · Exploratory analysis',
+    title: 'Unsupervised Learning & Outlier Analysis',
+    summary: 'Exploring rating outliers and genre-aware clusters across 5,850 film and TV titles.',
+    visual: 'unsupervised',
+    tags: ['R', 'tidyverse', 'K-means', 'PCA'],
+    cardImage: { src: './images/unsupervised-clusters.png', alt: 'Six-color PCA scatter plot from the film and TV clustering case study' },
+    overview: 'An R case study that joins streaming catalog and cast data to explore rating distributions, unusual titles and actors, and groups of films and shows by runtime and genre. The clustering results are exploratory.',
+    problem: 'Mixed metadata, missing values, and skewed ratings make patterns across thousands of titles hard to see.',
+    architecture: 'An R and tidyverse workflow joins titles with credits, examines rating distributions, encodes 19 genres as binary features, scales numeric inputs, and applies outlier and clustering methods.',
+    features: [
+      'Visualize IMDb and TMDB distributions with histograms, Q-Q plots, and boxplots.',
+      'Use Shapiro–Wilk checks and IQR rules to examine ratings and outliers.',
+      'Analyze actor appearance counts and average title ratings.',
+      'Explore K-means and hierarchical clustering, then inspect a six-cluster experiment through a two-dimensional PCA plot.',
+    ],
+    challenge: 'Categorical genres, numeric features, missing entries, and outliers require different preparation before clustering.',
+    solution: 'Encode genres, standardize selected numeric fields, compare cluster configurations visually, and project one genre-based result into two dimensions. The notebook does not establish validated or clearly separated clusters.',
   },
   {
     id: 'stl',
-    number: '03',
+    number: '04',
     category: 'Applied AI · Software prototype',
     title: 'AI-to-3D STL Generator',
     summary: 'A prototype pipeline from a written object description to a generated STL file.',
     visual: 'stl',
     tags: ['Azure OpenAI', 'FastAPI', 'Celery', 'Redis', 'Supabase'],
-    problem: 'Converting a simple object idea into a printable 3D geometry file usually requires manual modeling or scripting.',
-    approach: 'The prototype uses Azure OpenAI to derive structured features and generate Python. A backend workflow executes the generation task and stores the resulting STL file.',
-    contribution: 'Presented here as a project prototype; individual implementation ownership is pending confirmation.',
-    result: 'The prototype demonstrates a backend flow for creating and storing generated STL files from natural-language input.',
-    limitation: 'The supplied sample frontend is not evidence of a fully integrated live workflow. This is a prototype, with no production-readiness claim.',
+    overview: 'A prototype workflow for turning a written object description into an STL mesh. The available project material describes the pipeline, but individual implementation ownership has not been confirmed.',
+    problem: 'Converting an object idea into a geometry file usually requires manual modeling or scripting.',
+    architecture: 'The proposed backend uses Azure OpenAI to derive structured features and Python code, FastAPI for requests, Celery and Redis for generation jobs, and Supabase for generated file storage.',
+    features: [
+      'Turn a natural-language description into structured object features.',
+      'Generate Python steps for creating an STL geometry file.',
+      'Coordinate generation through a background job workflow.',
+      'Store the generated file for later retrieval.',
+    ],
+    challenge: 'Ambiguous descriptions must be translated into executable geometry steps while generation and storage are coordinated.',
+    solution: 'The prototype separates feature extraction, code generation, execution, and storage. A fully integrated live frontend and production-ready geometry validation have not been established.',
   },
   {
     id: 'networked-systems',
-    number: '04',
+    number: '05',
     category: 'Networking · Coursework labs',
     title: 'Advanced Networked Systems',
     summary: 'SDN routing experiments across a fat-tree topology, with traffic-dependent comparisons.',
     visual: 'network',
     tags: ['Python', 'Ryu', 'OpenFlow 1.3', 'Mininet', 'P4 / BMv2'],
-    problem: 'A network’s routing strategy can change throughput and latency as traffic patterns change. The labs explore how controllers and programmable switches make those behaviors observable.',
-    approach: 'The repository covers a Ryu/OpenFlow 1.3 learning switch and router, a Mininet fat-tree, shortest-path and two-level routing, per-flow ECMP, and P4/BMv2 exercises.',
-    contribution: 'My CV describes implementing the learning switch and router, fat-tree topology, LLDP-based discovery, two-level routing, and per-flow ECMP, then testing with ping and iperf.',
-    result: 'Routing performance depended on the traffic pattern: ECMP helped in some scenarios, while two-level routing did better in a structured 16-flow scenario.',
-    limitation: 'The repository also contains a P4 in-network AllReduce lab; its presence does not establish my individual authorship of that work.',
+    overview: 'Coursework labs exploring how software-defined routing changes network behavior. My documented contributions include a Ryu learning switch and router, a Mininet fat-tree, LLDP discovery, two-level routing, and per-flow ECMP.',
+    problem: 'A routing strategy can help one traffic pattern and hinder another, making controller behavior difficult to judge from a single test.',
+    architecture: 'Ryu and OpenFlow 1.3 control a Mininet fat-tree. LLDP discovers topology, while shortest-path, two-level, and per-flow ECMP policies select routes for traffic flows.',
+    features: [
+      'Implement learning-switch and router behavior in Ryu.',
+      'Build a fat-tree topology and discover network links with LLDP.',
+      'Compare shortest-path, two-level, and per-flow ECMP routing.',
+      'Use ping and iperf traffic scenarios to inspect connectivity and throughput.',
+    ],
+    challenge: 'Different traffic patterns expose congestion and path-selection behavior that a single benchmark can miss.',
+    solution: 'Compare routing policies across measured traffic scenarios. ECMP led in several cases, while two-level routing led in the structured 16-flow case. The broader repository also includes P4/BMv2 work that is not attributed here as my individual contribution.',
     link: {
       label: 'Explore the repository',
       url: 'https://github.com/Abhipsaroy1/Advanced-Networked-System',

@@ -22,6 +22,6 @@ npm run preview
 
 Project case studies, skills, experience, and contact details are in [`src/content.ts`](src/content.ts). The page components and project diagrams are in [`src/App.tsx`](src/App.tsx); responsive styles are in [`src/styles.css`](src/styles.css).
 
-The diagrams are original conceptual illustrations. They are deliberately labeled so they cannot be confused with screenshots of the projects. A public résumé download is omitted because the supplied CV contains personal contact details that the brief says not to display. Add a redacted PDF to `public/` before adding a résumé link.
+The workflow diagrams are conceptual illustrations and are labeled as such. Project images in `public/images/` also include an actual SysPilot screenshot, a reconstructed voyage-leg sample, and an exploratory clustering plot.
 
 The source text distinguishes documented personal contributions from team capabilities, especially for SysPilot and the networked systems labs. The AI-to-3D project's individual implementation ownership is left unassigned until confirmed.
