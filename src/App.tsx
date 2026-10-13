@@ -108,8 +108,15 @@ function ProjectVisual({ kind }: { kind: Project['visual'] }) {
 function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(currentProject ? 'work' : 'top');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131a18' : '#f2f1eb');
+    try { window.localStorage.setItem('portfolio-theme', theme); } catch { /* Storage may be unavailable. */ }
+  }, [theme]);
   useEffect(() => {
     if (currentProject) return;
     const update = () => {
@@ -139,11 +146,14 @@ function Header() {
   return <header className="site-header">
     <div className="header-inner container">
       <a className="brand" href={homeHref('top')} onClick={close} aria-label="Abhipsa Roy Choudhury, home"><Mark /><span>Abhipsa <span className="brand-surname">Roy Choudhury</span></span></a>
-      <button ref={menuButtonRef} className="menu-button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}><span /><span /></button>
       <nav id="primary-navigation" className={open ? 'nav open' : 'nav'} aria-label="Primary navigation">
         <a href={homeHref('work')} onClick={close} aria-current={active === 'work' ? 'location' : undefined}>Work</a><a href={homeHref('about')} onClick={close} aria-current={active === 'about' ? 'location' : undefined}>About</a><a href={homeHref('experience')} onClick={close} aria-current={active === 'experience' ? 'location' : undefined}>Experience</a><a href={homeHref('contact')} onClick={close} aria-current={active === 'contact' ? 'location' : undefined}>Contact</a>
         <a className="nav-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab"><span>in</span><ArrowIcon diagonal /></a>
       </nav>
+      <button className="theme-toggle" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+        {theme === 'light' ? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg> : <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>}
+      </button>
+      <button ref={menuButtonRef} className="menu-button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}><span /><span /></button>
     </div>
   </header>;
 }
