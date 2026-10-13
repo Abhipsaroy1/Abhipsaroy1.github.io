@@ -74,7 +74,7 @@ export const projects: Project[] = [
     summary: 'Exploring rating outliers and genre-aware clusters across 5,850 film and TV titles.',
     visual: 'unsupervised',
     tags: ['R', 'tidyverse', 'K-means', 'PCA'],
-    cardImage: { src: './images/unsupervised-clusters.png', alt: 'Six-color PCA scatter plot from the film and TV clustering case study' },
+    cardImage: { src: './images/unsupervised-overview.svg', alt: 'Conceptual flow from catalog data through outlier checks and genre-aware clustering to exploratory patterns' },
     overview: 'An R case study that joins streaming catalog and cast data to explore rating distributions, unusual titles and actors, and groups of films and shows by runtime and genre. The clustering results are exploratory.',
     problem: 'Mixed metadata, missing values, and skewed ratings make patterns across thousands of titles hard to see.',
     architecture: 'An R and tidyverse workflow joins titles with credits, examines rating distributions, encodes 19 genres as binary features, scales numeric inputs, and applies outlier and clustering methods.',

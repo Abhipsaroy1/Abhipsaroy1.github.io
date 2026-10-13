@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title description">
+  <title id="title">Unsupervised learning and outlier analysis workflow</title>
+  <desc id="description">Conceptual flow from film and TV catalog records through rating outlier checks and genre-aware grouping to exploratory patterns. This is not a results chart.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="1" y2="0">
+      <stop offset="0" stop-color="#1d2924"/>
+      <stop offset=".56" stop-color="#263a2d"/>
+      <stop offset="1" stop-color="#1a302b"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#344b39"/>
+      <stop offset="1" stop-color="#26382e"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#b8d796"/>
+      <stop offset="1" stop-color="#83d6c6"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6a9271" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#6a9271" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="72" height="70" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V70" fill="none" stroke="#b7cba6" stroke-opacity=".075"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#a8d3a5"/>
+    </marker>
+  </defs>
+
+  <path fill="url(#background)" d="M0 0h720v420H0z"/>
+  <ellipse cx="374" cy="199" rx="320" ry="210" fill="url(#glow)"/>
+  <path fill="url(#grid)" d="M0 0h720v420H0z"/>
+  <path d="M34 92H686M34 339H686" stroke="#c6d6b8" stroke-opacity=".16"/>
+
+  <text x="36" y="65" fill="#c0d99b" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">CATALOG / EXPLORATORY ANALYSIS</text>
+  <circle cx="672" cy="61" r="3" fill="#95d9cc"/>
+  <circle cx="684" cy="61" r="3" fill="#b8d796"/>
+
+  <!-- A shared input branches to two complementary exploratory checks. -->
+  <path d="M202 211h25m0 0v-54m0 54v54m0-54h31m-31-54h31m-31 108h31" fill="none" stroke="#a8d3a5" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <circle cx="227" cy="211" r="4" fill="#a8d3a5"/>
+  <path d="M464 156h22m0 0v54m-22 54h22m0 0v-54m0 0h20" fill="none" stroke="#a8d3a5" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <circle cx="486" cy="210" r="4" fill="#a8d3a5"/>
+
+  <rect x="35" y="136" width="167" height="150" rx="15" fill="url(#panel)" stroke="#88a779"/>
+  <text x="53" y="163" fill="#bfd79c" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.2">01 / INPUT</text>
+  <text x="53" y="201" fill="#edf1e7" font-family="Arial, sans-serif" font-size="24" font-weight="700">Catalog</text>
+  <text x="53" y="228" fill="#edf1e7" font-family="Arial, sans-serif" font-size="24" font-weight="700">records</text>
+  <path d="M53 244h130" stroke="#bed3aa" stroke-opacity=".35"/>
+  <text x="53" y="268" fill="#bed5bd" font-family="Arial, sans-serif" font-size="12">Film + TV titles</text>
+
+  <rect x="267" y="111" width="197" height="92" rx="14" fill="url(#panel)" stroke="#769c7c"/>
+  <text x="285" y="137" fill="#bfd79c" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.1">02A / DISTRIBUTIONS</text>
+  <text x="285" y="166" fill="#edf1e7" font-family="Arial, sans-serif" font-size="19" font-weight="700">Rating outliers</text>
+  <path d="M287 185h100" stroke="#789887" stroke-width="1.2"/>
+  <circle cx="302" cy="185" r="3" fill="#93c8bd"/>
+  <circle cx="326" cy="185" r="3" fill="#93c8bd"/>
+  <circle cx="349" cy="185" r="3" fill="#93c8bd"/>
+  <circle cx="374" cy="185" r="3" fill="#93c8bd"/>
+  <circle cx="418" cy="185" r="6" fill="#e4b689" stroke="#f1dbc0" stroke-width="1.5"/>
+
+  <rect x="267" y="219" width="197" height="92" rx="14" fill="url(#panel)" stroke="#769c7c"/>
+  <text x="285" y="245" fill="#bfd79c" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.1">02B / GROUPING</text>
+  <text x="285" y="274" fill="#edf1e7" font-family="Arial, sans-serif" font-size="18" font-weight="700">Genre-aware groups</text>
+  <circle cx="294" cy="295" r="4" fill="#b8d796"/>
+  <circle cx="311" cy="291" r="4" fill="#8bd7c8"/>
+  <circle cx="327" cy="296" r="4" fill="#d8c38c"/>
+  <circle cx="343" cy="292" r="4" fill="#b8d796"/>
+  <circle cx="359" cy="296" r="4" fill="#8bd7c8"/>
+  <circle cx="375" cy="292" r="4" fill="#d8c38c"/>
+  <circle cx="391" cy="296" r="4" fill="#b8d796"/>
+
+  <rect x="514" y="136" width="171" height="150" rx="15" fill="url(#panel)" stroke="#9dbe91"/>
+  <text x="532" y="163" fill="#bfd79c" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.1">03 / READOUT</text>
+  <text x="532" y="201" fill="#edf1e7" font-family="Arial, sans-serif" font-size="21" font-weight="700">Exploratory</text>
+  <text x="532" y="227" fill="#edf1e7" font-family="Arial, sans-serif" font-size="21" font-weight="700">patterns</text>
+  <path d="M534 256c13-17 26 10 41-7s28 10 44-4 24-5 45-13" fill="none" stroke="url(#highlight)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="537" cy="253" r="3" fill="#b8d796"/>
+  <circle cx="575" cy="249" r="3" fill="#8bd7c8"/>
+  <circle cx="617" cy="245" r="3" fill="#d8c38c"/>
+  <circle cx="663" cy="232" r="3" fill="#b8d796"/>
+
+  <text x="36" y="369" fill="#b4c5aa" font-family="Arial, sans-serif" font-size="9" letter-spacing="1.3">CONCEPTUAL WORKFLOW · NOT A RESULTS CHART</text>
+</svg>

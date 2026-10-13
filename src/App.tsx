@@ -51,24 +51,6 @@ function ProjectArtwork({ project }: { project: Project }) {
   </svg></div>;
 }
 
-function SysPilotArt() {
-  return <svg viewBox="0 0 720 420" role="img" aria-label="Conceptual SysPilot workflow from natural language through prompts and tools to SysML v2 with diagnostics">
-    <defs><marker id="arr-sys" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7" fill="#75d6c9" /></marker></defs>
-    <g className="diagram-grid"><path d="M0 70H720M0 140H720M0 210H720M0 280H720M0 350H720M90 0V420M180 0V420M270 0V420M360 0V420M450 0V420M540 0V420M630 0V420" /></g>
-    <text x="36" y="42" className="diagram-kicker">SYS PILOT / MODELING WORKFLOW</text>
-    <rect x="37" y="142" width="173" height="130" rx="13" className="diagram-box" />
-    <text x="56" y="177" className="diagram-small">01 / INPUT</text><text x="56" y="208" className="diagram-title">Natural</text><text x="56" y="237" className="diagram-title">language</text>
-    <path d="M219 208h54" className="diagram-arrow" markerEnd="url(#arr-sys)" />
-    <rect x="282" y="112" width="170" height="190" rx="13" className="diagram-box center" />
-    <text x="301" y="145" className="diagram-small">02 / ORCHESTRATE</text><text x="301" y="183" className="diagram-title">Prompts</text><text x="301" y="215" className="diagram-title">+ MCP tools</text>
-    <path d="M303 239h125" className="diagram-fine" /><text x="303" y="264" className="diagram-note">agent workflow</text>
-    <path d="M461 208h54" className="diagram-arrow" markerEnd="url(#arr-sys)" />
-    <rect x="525" y="142" width="157" height="130" rx="13" className="diagram-box" />
-    <text x="544" y="177" className="diagram-small">03 / OUTPUT</text><text x="544" y="211" className="diagram-title">SysML v2</text><text x="544" y="239" className="diagram-note">+ diagnostics</text>
-    <text x="38" y="377" className="diagram-footer">PROJECT GROUP PROTOTYPE · ILLUSTRATIVE FLOW</text>
-  </svg>;
-}
-
 function AisArt() {
   return <svg viewBox="0 0 720 420" role="img" aria-label="Illustrative AIS vessel tracks connecting ports and producing voyage legs">
     <g className="diagram-grid"><path d="M0 70H720M0 140H720M0 210H720M0 280H720M0 350H720M90 0V420M180 0V420M270 0V420M360 0V420M450 0V420M540 0V420M630 0V420" /></g>
@@ -114,9 +96,9 @@ function NetworkArt() {
 }
 
 function ProjectVisual({ kind }: { kind: Project['visual'] }) {
-  if (kind === 'unsupervised') return <div className="project-visual visual-unsupervised"><img src="./images/unsupervised-clusters.png" width="840" height="840" alt="Exploratory PCA scatter plot showing six color-coded K-means clusters for film and TV catalog records" loading="lazy" /></div>;
+  if (kind === 'syspilot') return <div className="project-visual visual-syspilot"><img src="./images/Syspilot.png" width="3164" height="1898" alt="SysPilot extension, SysML v2 requirements model, and assistant sidebar in VS Code" loading="lazy" /></div>;
+  if (kind === 'unsupervised') return <div className="project-visual visual-unsupervised" role="region" aria-label="Conceptual analysis diagram; scroll horizontally on small screens" tabIndex={0}><img src="./images/unsupervised-overview.svg" width="720" height="420" alt="Conceptual illustration of catalog data, outlier checks, and exploratory genre clustering" loading="lazy" /></div>;
   return <div className={`project-visual visual-${kind}`} role="region" aria-label="Project diagram; scroll horizontally on small screens" tabIndex={0}>
-    {kind === 'syspilot' && <SysPilotArt />}
     {kind === 'ais' && <AisArt />}
     {kind === 'stl' && <StlArt />}
     {kind === 'network' && <NetworkArt />}
@@ -213,10 +195,11 @@ function Detail({ label, value }: { label: string; value: string }) {
 function CaseStudy({ project }: { project: Project }) {
   return <article className="case-study" id={project.id} aria-labelledby={`${project.id}-title`}>
     <div className="case-study-top reveal"><div><span className="case-number">CASE STUDY {project.number} / {String(projects.length).padStart(2, '0')}</span><h1 id={`${project.id}-title`}>{project.title}</h1><p>{project.summary}</p></div><div className="case-tags" aria-label="Technologies">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
-    <figure className="case-figure reveal"><ProjectVisual kind={project.visual} /><figcaption>{project.visual === 'unsupervised' ? 'Exploratory PCA view of a six-cluster K-means experiment from the case study.' : `Conceptual diagram of the project workflow · ${project.visual === 'network' ? 'Topology schematic' : 'Not a product screenshot'}`}<span className="mobile-hint">{project.visual === 'unsupervised' ? '' : ' · Scroll or swipe to explore diagram'}</span></figcaption></figure>
-    {project.visual === 'network' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label="Measured routing throughput chart; scroll horizontally on small screens" tabIndex={0}><img src="./images/network-routing-throughput.png" width="1800" height="960" alt="Bar chart of aggregate throughput for shortest-path, two-level, and ECMP routing in six Mininet traffic scenarios. Two-level routing leads clearly in scenario F; ECMP leads in scenarios B, C, and D." loading="lazy" /></div><figcaption>Measured aggregate throughput in the <a href="https://github.com/Abhipsaroy1/Advanced-Networked-System/blob/main/lab2/results/ANS%20Lab2.pdf" target="_blank" rel="noopener noreferrer">repository’s Mininet lab report</a>. In the structured 16-flow scenario F, two-level routing averaged 155.60 Mbps, compared with 74.81 Mbps for ECMP and 50.50 Mbps for shortest path.<span className="mobile-hint"> Scroll or swipe to explore the chart.</span></figcaption></figure>}
+    <figure className="case-figure reveal"><ProjectVisual kind={project.visual} /><figcaption>{project.visual === 'syspilot' ? 'SysPilot extension and assistant inside VS Code.' : project.visual === 'unsupervised' ? 'Conceptual illustration of the analysis workflow · Not a results plot' : `Conceptual diagram of the project workflow · ${project.visual === 'network' ? 'Topology schematic' : 'Not a product screenshot'}`}{project.visual !== 'syspilot' && <span className="mobile-hint"> · Scroll or swipe to explore diagram</span>}</figcaption></figure>
     <div className="case-body reveal"><div className="case-sticky"><span className="case-label">THE STORY</span><p>From problem<br />to practice<span>.</span></p>{project.link && <a className="text-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}<ArrowIcon diagonal /></a>}</div><div className="detail-grid"><div className="detail detail-intro"><p>{project.overview}</p></div><Detail label="Problem" value={project.problem} /><Detail label="Architecture" value={project.architecture} /><div className="detail detail-features"><h4>Key Features</h4><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div><Detail label="Challenge" value={project.challenge} /><Detail label="Solution" value={project.solution} /></div></div>
     {project.visual === 'ais' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label="Reconstructed voyage legs table; scroll horizontally on small screens" tabIndex={0}><img src="./images/voyage-reconstructed-legs.jpg" width="1043" height="563" alt="Sample table of reconstructed port-to-port voyages, with origin, destination, start and stop times, and calculated transit durations" loading="lazy" /></div><figcaption>A sample of the reconstructed voyage legs and transit durations from the project presentation.<span className="mobile-hint"> Scroll or swipe to explore the table.</span></figcaption></figure>}
+    {project.visual === 'unsupervised' && <figure className="evidence-figure cluster-figure reveal"><div className="chart-scroll" role="region" aria-label="Exploratory K-means clustering plot; scroll horizontally on small screens" tabIndex={0}><img src="./images/unsupervised-clusters.png" width="840" height="840" alt="PCA scatter plot of six exploratory K-means clusters based on film and TV catalog features" loading="lazy" /></div><figcaption>Exploratory PCA view of the six-cluster K-means experiment. The plot does not establish clearly separated or validated groups.<span className="mobile-hint"> Scroll or swipe to explore the plot.</span></figcaption></figure>}
+    {project.visual === 'network' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label="Measured routing throughput chart; scroll horizontally on small screens" tabIndex={0}><img src="./images/network-routing-throughput.png" width="1800" height="960" alt="Bar chart of aggregate throughput for shortest-path, two-level, and ECMP routing in six Mininet traffic scenarios. Two-level routing leads clearly in scenario F; ECMP leads in scenarios B, C, and D." loading="lazy" /></div><figcaption>Measured aggregate throughput in the <a href="https://github.com/Abhipsaroy1/Advanced-Networked-System/blob/main/lab2/results/ANS%20Lab2.pdf" target="_blank" rel="noopener noreferrer">repository’s Mininet lab report</a>. In the structured 16-flow scenario F, two-level routing averaged 155.60 Mbps, compared with 74.81 Mbps for ECMP and 50.50 Mbps for shortest path.<span className="mobile-hint"> Scroll or swipe to explore the chart.</span></figcaption></figure>}
   </article>;
 }
 
