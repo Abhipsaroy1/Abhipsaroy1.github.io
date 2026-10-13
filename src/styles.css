@@ -188,9 +188,9 @@ h2 em { font-style: normal; color: #8a9080; }
 .text-link { display: inline-flex; align-items: center; gap: 18px; padding-bottom: 10px; border-bottom: 1px solid #98ab80; font-size: 11px; }
 .text-link svg { width: 17px; height: 17px; }
 .text-link:hover { color: #466133; }
-.evidence-figure { margin: 30px 0; padding: 22px; background: #f8f8f3; border: 1px solid #c7cfbd; border-radius: 8px; }
+.evidence-figure { max-width: 780px; margin: 30px auto; padding: 22px; background: #f8f8f3; border: 1px solid #c7cfbd; border-radius: 8px; }
 .evidence-figure img { width: 100%; height: auto; }
-.cluster-figure { max-width: 940px; margin-inline: auto; }
+.cluster-figure { max-width: 600px; margin-inline: auto; }
 .cluster-figure img { display: block; max-width: 840px; margin-inline: auto; }
 .evidence-figure figcaption { margin-top: 16px; font-size: 12px; line-height: 1.8; color: #65705a; }
 .evidence-figure a { text-decoration: underline; text-underline-offset: 3px; }
