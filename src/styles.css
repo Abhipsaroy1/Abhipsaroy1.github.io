@@ -299,6 +299,7 @@ html[data-theme='dark'] {
   --muted: #b5c1b3;
   --line: #3b4a3c;
   --accent: #c5e59a;
+  color: var(--ink);
   background: var(--paper);
 }
 html[data-theme='dark'] h2 em { color: #a9b9a4; }
