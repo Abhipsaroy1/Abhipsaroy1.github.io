@@ -96,8 +96,8 @@ const germanExperience = [
 ];
 
 const germanSkillGroups = [
-  { title: 'Frameworks & Bibliotheken', skills: ['NumPy', 'pandas', 'OpenAI API (LLM-Integration)', 'Git Bash', 'Jira', 'MS-Tools'] },
   { title: 'Programmiersprachen', skills: ['Python', 'SQL', 'Java'] },
+  { title: 'Frameworks & Bibliotheken', skills: ['NumPy', 'pandas', 'OpenAI API (LLM-Integration)', 'Git Bash', 'Jira', 'MS-Tools'] },
   { title: 'Methoden und Konzepte', skills: ['Agile Methoden', 'Prompt Engineering', 'Model Context Protocol (MCP)', 'SDLC'] },
   { title: 'Softwaredefinierte Netzwerke', skills: ['SDN', 'Ryu-Controller', 'OpenFlow 1.3', 'ARP', 'IP-Routing', 'ECMP', 'P4'] },
 ];
@@ -141,7 +141,7 @@ export const ui = {
     experienceOverline: 'EXPERIENCE', experienceTitleA: 'Built in teams.', experienceTitleB: 'Grounded in delivery.',
     experienceIntro: 'Industry experience in development, validation, data work, and the documentation that keeps teams aligned.',
     skillsOverline: 'TECHNICAL SKILLS', skillsTitleA: 'Tools and', skillsTitleB: 'methods.',
-    skillsIntro: 'The programming, frameworks, methods, and networking concepts I use across engineering projects.',
+    skillsIntro: 'The programming, frameworks, methods, and networking concepts I use across engineering projects.', skillsTabsLabel: 'Technical skill categories',
     educationOverline: 'EDUCATION & LEADERSHIP', educationTitle: 'Always learning. Always connecting.',
     currentStudies: 'CURRENT STUDIES', mastersDegree: 'M.Sc. Computer Engineering', mastersUniversity: 'Paderborn University', mastersStart: 'Started October 2024',
     foundation: 'FOUNDATION', bachelorsDegree: 'B.Tech. Electronics & Communication Engineering', bachelorsUniversity: 'Silicon Institute of Technology',
@@ -192,7 +192,7 @@ export const ui = {
     experienceOverline: 'ERFAHRUNG', experienceTitleA: 'Im Team entwickelt.', experienceTitleB: 'Praxisnah umgesetzt.',
     experienceIntro: 'Berufserfahrung in Entwicklung, Validierung, Datenarbeit und der Dokumentation, die Teams zusammenhält.',
     skillsOverline: 'TECHNISCHE KOMPETENZEN', skillsTitleA: 'Werkzeuge und', skillsTitleB: 'Methoden.',
-    skillsIntro: 'Programmiersprachen, Frameworks, Methoden und Netzwerkkonzepte, die ich in technischen Projekten einsetze.',
+    skillsIntro: 'Programmiersprachen, Frameworks, Methoden und Netzwerkkonzepte, die ich in technischen Projekten einsetze.', skillsTabsLabel: 'Kategorien technischer Kompetenzen',
     educationOverline: 'AUSBILDUNG & ENGAGEMENT', educationTitle: 'Weiterlernen. Menschen verbinden.',
     currentStudies: 'AKTUELLES STUDIUM', mastersDegree: 'M.Sc. Computer Engineering', mastersUniversity: 'Universität Paderborn', mastersStart: 'Beginn: Oktober 2024',
     foundation: 'GRUNDLAGE', bachelorsDegree: 'B.Tech. Elektronik und Kommunikationstechnik', bachelorsUniversity: 'Silicon Institute of Technology',

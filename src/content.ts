@@ -156,12 +156,12 @@ export const experience = [
 
 export const skillGroups = [
   {
-    title: 'Known Frameworks & Libraries',
-    skills: ['NumPy', 'pandas', 'OpenAI API (LLM integration)', 'Git Bash', 'Jira', 'MS tools'],
-  },
-  {
     title: 'Programming Languages',
     skills: ['Python', 'SQL', 'Java'],
+  },
+  {
+    title: 'Known Frameworks & Libraries',
+    skills: ['NumPy', 'pandas', 'OpenAI API (LLM integration)', 'Git Bash', 'Jira', 'MS tools'],
   },
   {
     title: 'Methodology and Concept',

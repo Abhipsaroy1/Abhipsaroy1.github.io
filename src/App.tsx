@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { profile, projects, type Project } from './content';
 import { localizedContent, ui, type Language } from './i18n';
 import './styles.css';
@@ -16,6 +16,12 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   ) : (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
   );
+}
+
+function SocialIcon({ kind }: { kind: 'github' | 'linkedin' | 'mail' }) {
+  if (kind === 'github') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 3.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>;
+  if (kind === 'linkedin') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" /><path d="M7 10v7m0-10h.01M11 17v-7h3v1a3 3 0 0 1 5 2.5V17" /></svg>;
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>;
 }
 
 function Mark() {
@@ -183,7 +189,7 @@ function Hero() {
           <a className="button button-outline" href="./Abhipsa_Roy_Choudhury_Resume.pdf" download="Abhipsa_Roy_Choudhury_Resume.pdf">{t.downloadResume} <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3v9m-4-4 4 4 4-4M4 13v4h12v-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
           <a className="hero-contact" href="#contact">{t.contactMe} <ArrowIcon diagonal /></a>
         </div>
-        <p className="hero-location"><span className="location-dot" /><span>{t.location}</span><span className="hero-socials"><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria} title="GitHub"><span aria-hidden="true">🐙</span></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria} title="LinkedIn"><span aria-hidden="true">💼</span></a><a href={`mailto:${profile.email}`} aria-label={t.emailMe} title={t.emailMe}><span aria-hidden="true">✉️</span></a></span></p>
+        <p className="hero-location"><span className="location-dot" /><span>{t.location}</span><span className="hero-socials"><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria} title="GitHub"><SocialIcon kind="github" /></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria} title="LinkedIn"><SocialIcon kind="linkedin" /></a><a href={`mailto:${profile.email}`} aria-label={t.emailMe} title={t.emailMe}><SocialIcon kind="mail" /></a></span></p>
       </div>
       <div className="hero-portrait">
         <img src="./images/abhipsa-roy-choudhury.png" alt="Abhipsa Roy Choudhury" width="1254" height="1254" fetchPriority="high" />
@@ -261,7 +267,25 @@ function Experience() {
 function Skills() {
   const t = useCopy();
   const { skillGroups } = localizedContent[useLanguage()];
-  return <section className="skills-section section-pad" id="skills" aria-labelledby="skills-heading"><div className="container skills-layout"><div className="skills-intro reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.skillsOverline}</span><h2 id="skills-heading">{t.skillsTitleA}<br /><em>{t.skillsTitleB}</em></h2><p>{t.skillsIntro}</p></div><div className="skills-list">{skillGroups.map((group, i) => <div className="skill-row reveal" key={group.title}><span className="skill-index">0{i + 1}</span><div className="skill-main"><h3>{group.title}</h3><ul className="skill-items">{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div></div>)}</div></div></section>;
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % skillGroups.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + skillGroups.length) % skillGroups.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = skillGroups.length - 1;
+    else return;
+    event.preventDefault();
+    setSelectedIndex(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
+  const selectedGroup = skillGroups[selectedIndex];
+  return <section className="skills-section section-pad" id="skills" aria-labelledby="skills-heading"><div className="container">
+    <div className="skills-intro reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.skillsOverline}</span><h2 id="skills-heading">{t.skillsTitleA} <em>{t.skillsTitleB}</em></h2><p>{t.skillsIntro}</p></div>
+    <div className="skill-tabs" role="tablist" aria-label={t.skillsTabsLabel}>{skillGroups.map((group, index) => <button key={group.title} ref={node => { tabRefs.current[index] = node; }} type="button" id={`skill-tab-${index}`} role="tab" aria-selected={selectedIndex === index} aria-controls="skill-panel" tabIndex={selectedIndex === index ? 0 : -1} onClick={() => setSelectedIndex(index)} onKeyDown={event => onTabKeyDown(event, index)}>{group.title}</button>)}</div>
+    <div className="skill-cards" id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${selectedIndex}`} tabIndex={0}>{selectedGroup.skills.map((skill, index) => <div className="skill-card" key={skill}><span className="skill-card-icon" aria-hidden="true">{selectedIndex === 0 ? '</>' : selectedIndex === 1 ? '{ }' : selectedIndex === 2 ? '✦' : '⌘'}</span><h3>{skill}</h3><span className="skill-card-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>)}</div>
+  </div></section>;
 }
 
 function Education() {
@@ -284,9 +308,9 @@ function Footer() {
       <div className="footer-about"><a className="footer-brand" href={homeHref('top')}>{profile.name}</a><p>{t.footerBio}</p></div>
       <nav className="footer-links" aria-label={t.footerQuickLinks}><h2>{t.footerQuickLinks}</h2>{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
       <div className="footer-social"><h2>{t.footerSocial}</h2><div className="footer-social-links">
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 3.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" /><path d="M7 10v7m0-10h.01M11 17v-7h3v1a3 3 0 0 1 5 2.5V17" /></svg></a>
-        <a href={`mailto:${profile.email}`} aria-label={t.emailMe}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria}><SocialIcon kind="github" /></a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria}><SocialIcon kind="linkedin" /></a>
+        <a href={`mailto:${profile.email}`} aria-label={t.emailMe}><SocialIcon kind="mail" /></a>
       </div></div>
     </div>
     <div className="footer-bottom">© {new Date().getFullYear()} {profile.name}. {t.footerRights}</div>
