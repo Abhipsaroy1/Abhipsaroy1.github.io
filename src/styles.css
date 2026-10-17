@@ -101,9 +101,9 @@ h2 em { font-style: normal; color: #8a9080; }
 .hero-socials a:hover { background: var(--accent); transform: translateY(-3px); }
 .hero-socials svg { width: 18px; height: 18px; }
 .location-dot { width: 6px; height: 6px; background: #7c9e53; border-radius: 50%; box-shadow: 0 0 0 4px #e2e7d8; }
-.hero-portrait { position: relative; width: 100%; max-width: 416px; justify-self: end; }
+.hero-portrait { position: relative; width: 100%; max-width: 416px; justify-self: end; padding: 8px; border: 1px solid #d2dbd1; border-radius: 33px; background: #e8ece7; box-shadow: 0 22px 42px #263b2b22; }
 .hero-portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 24px; }
-.portrait-badge { position: absolute; bottom: -19px; left: -16px; max-width: calc(100% + 16px); margin: 0; padding: 12px 18px; border-radius: 16px; background: var(--accent); color: var(--ink); box-shadow: 0 8px 18px #25292318; font: 700 14px/1.4 var(--display); }
+.portrait-badge { position: absolute; bottom: -19px; left: 50%; width: max-content; max-width: calc(100% - 16px); margin: 0; padding: 12px 18px; transform: translateX(-50%); border-radius: 16px; background: var(--accent); color: var(--ink); box-shadow: 0 8px 18px #25292318; font: 700 14px/1.4 var(--display); text-align: center; }
 
 /* Each project gets its own miniature visual world. */
 .work-index { background: #1f2520; color: #ecede6; border-radius: 30px 30px 0 0; }
@@ -318,6 +318,7 @@ html[data-theme='dark'] .button-outline { border-color: #667766; }
 html[data-theme='dark'] .button-outline:hover { background: #2b3a2f; }
 html[data-theme='dark'] .hero-location { color: #b6c1b2; }
 html[data-theme='dark'] .location-dot { box-shadow: 0 0 0 4px #32452e; }
+html[data-theme='dark'] .hero-portrait { background: #27372d; border-color: #526750; box-shadow: 0 22px 42px #0005; }
 html[data-theme='dark'] .portrait-badge { color: #1c261b; }
 html[data-theme='dark'] .case-studies { background: #1b2520; }
 html[data-theme='dark'] .case-study,html[data-theme='dark'] .project-pagination { border-color: #4a5b4b; }
@@ -379,7 +380,7 @@ html[data-theme='dark'] .education-type,html[data-theme='dark'] .education-card 
   .hero-inner { grid-template-columns: 1fr 1fr; gap: 32px; min-height: 640px; padding-top: 65px; }
   .hero h1 { font-size: 40px; }
   .hero-intro { font-size: 15px; }
-  .portrait-badge { left: -8px; font-size: 12px; padding: 10px 12px; }
+  .portrait-badge { font-size: 12px; padding: 10px 12px; }
   .project-grid { gap: 22px; }
   .section-pad { padding-block: 80px; }
   .work-header,.experience-intro { align-items: start; flex-direction: column; gap: 25px; }
@@ -424,7 +425,7 @@ html[data-theme='dark'] .education-type,html[data-theme='dark'] .education-card 
   .hero-contact { margin-left: 4px; }
   .hero-socials { width: 100%; margin-left: 0; }
   .hero-portrait { width: min(100%,360px); justify-self: center; }
-  .portrait-badge { left: 0; font-size: 13px; max-width: 100%; }
+  .portrait-badge { font-size: 13px; }
   .project-grid { gap: 24px; }
   .project-card { flex-basis: min(100%,390px); }
   .card-artwork { height: auto; aspect-ratio: 1.65; }
