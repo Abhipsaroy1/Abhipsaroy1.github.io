@@ -263,7 +263,7 @@ function Experience() {
 function Skills() {
   const t = useCopy();
   const { skillGroups } = localizedContent[useLanguage()];
-  return <section className="skills-section section-pad" aria-labelledby="skills-heading"><div className="container skills-layout"><div className="skills-intro reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.skillsOverline}</span><h2 id="skills-heading">{t.skillsTitleA}<br /><em>{t.skillsTitleB}</em></h2><p>{t.skillsIntro}</p></div><div className="skills-list">{skillGroups.map((group, i) => <a className="skill-row reveal" href={skillHref(group.href)} key={group.title}><span className="skill-index">0{i + 1}</span><span className="skill-main"><strong>{group.title}</strong><span>{group.skills}</span><small>{group.proof}</small></span><ArrowIcon diagonal /></a>)}</div></div></section>;
+  return <section className="skills-section section-pad" id="skills" aria-labelledby="skills-heading"><div className="container skills-layout"><div className="skills-intro reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.skillsOverline}</span><h2 id="skills-heading">{t.skillsTitleA}<br /><em>{t.skillsTitleB}</em></h2><p>{t.skillsIntro}</p></div><div className="skills-list">{skillGroups.map((group, i) => <a className="skill-row reveal" href={skillHref(group.href)} key={group.title}><span className="skill-index">0{i + 1}</span><span className="skill-main"><strong>{group.title}</strong><span>{group.skills}</span><small>{group.proof}</small></span><ArrowIcon diagonal /></a>)}</div></div></section>;
 }
 
 function Education() {
@@ -278,7 +278,26 @@ function Contact() {
 
 function Footer() {
   const t = useCopy();
-  return <footer className="site-footer"><div className="container footer-inner"><a className="footer-brand" href={homeHref('top')}><Mark /><span>Abhipsa Roy Choudhury</span></a><span>{t.footerLine}</span><a href="#top" className="back-to-top">{t.backToTop} ↑</a></div></footer>;
+  const links = [
+    { label: t.footerHome, href: homeHref('top') },
+    { label: t.about, href: homeHref('about') },
+    { label: t.footerSkills, href: homeHref('skills') },
+    { label: t.footerProjects, href: homeHref('work') },
+    { label: t.experience, href: homeHref('experience') },
+    { label: t.contact, href: homeHref('contact') },
+  ];
+  return <footer className="site-footer"><div className="container">
+    <div className="footer-inner">
+      <div className="footer-about"><a className="footer-brand" href={homeHref('top')}>{profile.name}</a><p>{t.footerBio}</p></div>
+      <nav className="footer-links" aria-label={t.footerQuickLinks}><h2>{t.footerQuickLinks}</h2>{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+      <div className="footer-social"><h2>{t.footerSocial}</h2><div className="footer-social-links">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 3.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" /><path d="M7 10v7m0-10h.01M11 17v-7h3v1a3 3 0 0 1 5 2.5V17" /></svg></a>
+        <a href={`mailto:${profile.email}`} aria-label={t.emailMe}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></a>
+      </div></div>
+    </div>
+    <div className="footer-bottom">© {new Date().getFullYear()} {profile.name}. {t.footerRights}</div>
+  </div></footer>;
 }
 
 export default function App() {
