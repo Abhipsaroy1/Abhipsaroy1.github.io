@@ -6,7 +6,6 @@ import './styles.css';
 const projectHref = (id: string) => `./${id}.html`;
 const currentProjectId = projects.find(project => window.location.pathname.endsWith(`/${project.id}.html`))?.id;
 const homeHref = (id: string) => `${currentProjectId ? './index.html' : ''}#${id}`;
-const skillHref = (href: string) => projects.some(project => href === `#${project.id}`) ? projectHref(href.slice(1)) : href;
 const LanguageContext = createContext<Language>('en');
 const useLanguage = () => useContext(LanguageContext);
 const useCopy = () => ui[useLanguage()];
@@ -184,14 +183,13 @@ function Hero() {
           <a className="button button-outline" href="./Abhipsa_Roy_Choudhury_Resume.pdf" download="Abhipsa_Roy_Choudhury_Resume.pdf">{t.downloadResume} <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3v9m-4-4 4 4 4-4M4 13v4h12v-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
           <a className="hero-contact" href="#contact">{t.contactMe} <ArrowIcon diagonal /></a>
         </div>
-        <p className="hero-location"><span className="location-dot" /><span>{t.location}</span><span className="hero-socials"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={`mailto:${profile.email}`}>{t.emailMe}</a></span></p>
+        <p className="hero-location"><span className="location-dot" /><span>{t.location}</span><span className="hero-socials"><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria} title="GitHub"><span aria-hidden="true">🐙</span></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria} title="LinkedIn"><span aria-hidden="true">💼</span></a><a href={`mailto:${profile.email}`} aria-label={t.emailMe} title={t.emailMe}><span aria-hidden="true">✉️</span></a></span></p>
       </div>
       <div className="hero-portrait">
         <img src="./images/abhipsa-roy-choudhury.png" alt="Abhipsa Roy Choudhury" width="1254" height="1254" fetchPriority="high" />
         <p className="portrait-badge">{t.availability}</p>
       </div>
     </div>
-    <div className="hero-bottom container"><span>{t.scroll}</span><span className="scroll-line" /><span>01 / 05</span></div>
   </section>;
 }
 
@@ -263,7 +261,7 @@ function Experience() {
 function Skills() {
   const t = useCopy();
   const { skillGroups } = localizedContent[useLanguage()];
-  return <section className="skills-section section-pad" id="skills" aria-labelledby="skills-heading"><div className="container skills-layout"><div className="skills-intro reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.skillsOverline}</span><h2 id="skills-heading">{t.skillsTitleA}<br /><em>{t.skillsTitleB}</em></h2><p>{t.skillsIntro}</p></div><div className="skills-list">{skillGroups.map((group, i) => <a className="skill-row reveal" href={skillHref(group.href)} key={group.title}><span className="skill-index">0{i + 1}</span><span className="skill-main"><strong>{group.title}</strong><span>{group.skills}</span><small>{group.proof}</small></span><ArrowIcon diagonal /></a>)}</div></div></section>;
+  return <section className="skills-section section-pad" id="skills" aria-labelledby="skills-heading"><div className="container skills-layout"><div className="skills-intro reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.skillsOverline}</span><h2 id="skills-heading">{t.skillsTitleA}<br /><em>{t.skillsTitleB}</em></h2><p>{t.skillsIntro}</p></div><div className="skills-list">{skillGroups.map((group, i) => <div className="skill-row reveal" key={group.title}><span className="skill-index">0{i + 1}</span><div className="skill-main"><h3>{group.title}</h3><ul className="skill-items">{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div></div>)}</div></div></section>;
 }
 
 function Education() {

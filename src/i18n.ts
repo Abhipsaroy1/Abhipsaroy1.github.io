@@ -96,11 +96,10 @@ const germanExperience = [
 ];
 
 const germanSkillGroups = [
-  { title: 'KI- und Agenten-Workflows', skills: 'Prompt-Entwicklung, SysML v2, KI-gestützte Modellierung, MCP-Integration', proof: 'Im SysPilot-Projektteam angewendet' },
-  { title: 'Python und Daten', skills: 'Python, Datenbereinigung, strukturierte Pipelines, Analyse', proof: 'Bei der Rekonstruktion von AIS-Schiffsreisen angewendet' },
-  { title: 'Softwareentwicklung', skills: 'Python, Testfälle, Datenvalidierung, technische Dokumentation', proof: 'In Entwicklung und Validierung im Berufsalltag angewendet' },
-  { title: 'Netzwerke und Systeme', skills: 'Ryu, OpenFlow 1.3, Mininet, Routing, P4', proof: 'In Fortgeschrittene Netzwerksysteme untersucht' },
-  { title: 'Umsetzung und Zusammenarbeit', skills: 'Projektkoordination, Jira, technisches Schreiben, Validierung', proof: 'Projektleitung im SysPilot-Team' },
+  { title: 'Frameworks & Bibliotheken', skills: ['NumPy', 'pandas', 'OpenAI API (LLM-Integration)', 'Git Bash', 'Jira', 'MS-Tools'] },
+  { title: 'Programmiersprachen', skills: ['Python', 'SQL', 'Java'] },
+  { title: 'Methoden und Konzepte', skills: ['Agile Methoden', 'Prompt Engineering', 'Model Context Protocol (MCP)', 'SDLC'] },
+  { title: 'Softwaredefinierte Netzwerke', skills: ['SDN', 'Ryu-Controller', 'OpenFlow 1.3', 'ARP', 'IP-Routing', 'ECMP', 'P4'] },
 ];
 
 export const localizedContent = {
@@ -120,7 +119,7 @@ export const ui = {
     heroEyebrow: 'COMPUTER ENGINEERING · AI · DATA', heroRole: 'AI-assisted systems · Data engineering · Software development',
     heroIntro: 'I’m a computer engineering master’s student in Germany. I work on AI-assisted modeling tools and data workflows, with experience in software development, validation, and technical project coordination.',
     viewProjects: 'View projects', downloadResume: 'Download résumé', contactMe: 'Contact me', location: 'Based in Germany',
-    availability: 'Open to working student and early career roles', scroll: 'SCROLL TO EXPLORE',
+    availability: 'Open to working student and early career roles',
     selectedWork: 'SELECTED WORK', projectsPlural: 'PROJECTS', workTitleA: 'Projects with a', workTitleB: 'purpose.',
     workLede: 'Across these projects, I turn difficult technical work into tools and data people can use.',
     readCaseStudy: 'Read case study:', exploreCaseStudy: 'Explore case study', caseStudy: 'CASE STUDY',
@@ -141,8 +140,8 @@ export const ui = {
     aboutNoteLabel: 'WHERE I WORK BEST', aboutNote: 'Cross-functional teams, practical prototypes, and problems that need both careful engineering and clear communication.',
     experienceOverline: 'EXPERIENCE', experienceTitleA: 'Built in teams.', experienceTitleB: 'Grounded in delivery.',
     experienceIntro: 'Industry experience in development, validation, data work, and the documentation that keeps teams aligned.',
-    skillsOverline: 'CAPABILITIES', skillsTitleA: 'A toolkit shaped', skillsTitleB: 'by the work.',
-    skillsIntro: 'Skills are most useful in context. These are the areas I keep applying across projects and teams.',
+    skillsOverline: 'TECHNICAL SKILLS', skillsTitleA: 'Tools and', skillsTitleB: 'methods.',
+    skillsIntro: 'The programming, frameworks, methods, and networking concepts I use across engineering projects.',
     educationOverline: 'EDUCATION & LEADERSHIP', educationTitle: 'Always learning. Always connecting.',
     currentStudies: 'CURRENT STUDIES', mastersDegree: 'M.Sc. Computer Engineering', mastersUniversity: 'Paderborn University', mastersStart: 'Started October 2024',
     foundation: 'FOUNDATION', bachelorsDegree: 'B.Tech. Electronics & Communication Engineering', bachelorsUniversity: 'Silicon Institute of Technology',
@@ -171,7 +170,7 @@ export const ui = {
     heroEyebrow: 'COMPUTER ENGINEERING · KI · DATEN', heroRole: 'KI-gestützte Systeme · Data Engineering · Softwareentwicklung',
     heroIntro: 'Ich studiere Computer Engineering im Master in Deutschland. Ich arbeite an KI-gestützten Modellierungswerkzeugen und Daten-Workflows und bringe Erfahrung in Softwareentwicklung, Validierung und technischer Projektkoordination mit.',
     viewProjects: 'Projekte ansehen', downloadResume: 'Lebenslauf herunterladen', contactMe: 'Kontakt aufnehmen', location: 'Wohnort: Deutschland',
-    availability: 'Offen für Werkstudentenstellen und den Berufseinstieg', scroll: 'WEITER SCROLLEN',
+    availability: 'Offen für Werkstudentenstellen und den Berufseinstieg',
     selectedWork: 'AUSGEWÄHLTE ARBEITEN', projectsPlural: 'PROJEKTE', workTitleA: 'Projekte mit', workTitleB: 'Sinn.',
     workLede: 'In diesen Projekten mache ich aus anspruchsvoller Technik nützliche Werkzeuge und Daten.',
     readCaseStudy: 'Fallstudie lesen:', exploreCaseStudy: 'Fallstudie ansehen', caseStudy: 'FALLSTUDIE',
@@ -192,8 +191,8 @@ export const ui = {
     aboutNoteLabel: 'SO ARBEITE ICH AM BESTEN', aboutNote: 'In interdisziplinären Teams, an praxisnahen Prototypen und bei Aufgaben, die sorgfältige Technik und klare Kommunikation verlangen.',
     experienceOverline: 'ERFAHRUNG', experienceTitleA: 'Im Team entwickelt.', experienceTitleB: 'Praxisnah umgesetzt.',
     experienceIntro: 'Berufserfahrung in Entwicklung, Validierung, Datenarbeit und der Dokumentation, die Teams zusammenhält.',
-    skillsOverline: 'KOMPETENZEN', skillsTitleA: 'Werkzeuge, geprägt', skillsTitleB: 'durch die Praxis.',
-    skillsIntro: 'Fähigkeiten sind im Kontext am wertvollsten. Diese Bereiche setze ich in Projekten und Teams immer wieder ein.',
+    skillsOverline: 'TECHNISCHE KOMPETENZEN', skillsTitleA: 'Werkzeuge und', skillsTitleB: 'Methoden.',
+    skillsIntro: 'Programmiersprachen, Frameworks, Methoden und Netzwerkkonzepte, die ich in technischen Projekten einsetze.',
     educationOverline: 'AUSBILDUNG & ENGAGEMENT', educationTitle: 'Weiterlernen. Menschen verbinden.',
     currentStudies: 'AKTUELLES STUDIUM', mastersDegree: 'M.Sc. Computer Engineering', mastersUniversity: 'Universität Paderborn', mastersStart: 'Beginn: Oktober 2024',
     foundation: 'GRUNDLAGE', bachelorsDegree: 'B.Tech. Elektronik und Kommunikationstechnik', bachelorsUniversity: 'Silicon Institute of Technology',

@@ -156,33 +156,19 @@ export const experience = [
 
 export const skillGroups = [
   {
-    title: 'AI & agent workflows',
-    skills: 'Prompt design, SysML v2, AI-assisted modeling, MCP integration',
-    proof: 'Applied in the SysPilot project group',
-    href: '#syspilot',
+    title: 'Known Frameworks & Libraries',
+    skills: ['NumPy', 'pandas', 'OpenAI API (LLM integration)', 'Git Bash', 'Jira', 'MS tools'],
   },
   {
-    title: 'Python & data',
-    skills: 'Python, data cleaning, structured pipelines, analysis',
-    proof: 'Applied to AIS voyage reconstruction',
-    href: '#ais',
+    title: 'Programming Languages',
+    skills: ['Python', 'SQL', 'Java'],
   },
   {
-    title: 'Software development',
-    skills: 'Python, test cases, data validation, technical documentation',
-    proof: 'Applied in professional development and validation work',
-    href: '#experience',
+    title: 'Methodology and Concept',
+    skills: ['Agile methodology', 'Prompt engineering', 'Model Context Protocol (MCP)', 'SDLC'],
   },
   {
-    title: 'Networks & systems',
-    skills: 'Ryu, OpenFlow 1.3, Mininet, routing, P4',
-    proof: 'Explored in Advanced Networked Systems',
-    href: '#networked-systems',
-  },
-  {
-    title: 'Delivery & collaboration',
-    skills: 'Project coordination, Jira, technical writing, validation',
-    proof: 'Project manager for the SysPilot group',
-    href: '#syspilot',
+    title: 'Software-Defined Networking',
+    skills: ['SDN', 'Ryu controller', 'OpenFlow 1.3', 'ARP', 'IP routing', 'ECMP', 'P4'],
   },
 ];
