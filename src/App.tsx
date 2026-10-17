@@ -282,11 +282,23 @@ function Footer() {
 }
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [language, setLanguage] = useState<Language>(() => {
     try { return window.localStorage.getItem('portfolio-language') === 'de' ? 'de' : 'en'; } catch { return 'en'; }
   });
   const currentProject = localizedContent[language].projects.find(project => project.id === currentProjectId);
+
+  useEffect(() => {
+    if (!isLoading) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = window.setTimeout(() => setIsLoading(false), 2000);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLoading]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -310,6 +322,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isLoading) return;
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (!id) return;
     const frame = window.requestAnimationFrame(() => {
@@ -322,7 +335,7 @@ export default function App() {
       document.documentElement.style.scrollBehavior = previous;
     });
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [isLoading]);
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>('.reveal');
@@ -335,5 +348,10 @@ export default function App() {
     return () => { observer.disconnect(); document.documentElement.classList.remove('has-reveal'); };
   }, []);
 
-  return <LanguageContext.Provider value={language}><div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${scrollProgress})` }} /></div><a className="skip-link" href="#main">{ui[language].skip}</a><Header onLanguageChange={setLanguage} /><main id="main">{currentProject ? <ProjectPage project={currentProject} /> : <><Hero /><ProjectIndex /><About /><Experience /><Skills /><Education /><Contact /></>}</main><Footer /></LanguageContext.Provider>;
+  return <LanguageContext.Provider value={language}>
+    {isLoading && <div className="loading-screen" role="status" aria-live="polite"><div className="loading-content"><Mark /><span className="loading-name">Abhipsa Roy Choudhury</span><span className="loading-label">{ui[language].loading}</span><span className="loading-track" aria-hidden="true"><span /></span></div></div>}
+    <div className={`site-shell${isLoading ? ' is-loading' : ''}`} aria-hidden={isLoading} inert={isLoading}>
+      <div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${scrollProgress})` }} /></div><a className="skip-link" href="#main">{ui[language].skip}</a><Header onLanguageChange={setLanguage} /><main id="main">{currentProject ? <ProjectPage project={currentProject} /> : <><Hero /><ProjectIndex /><About /><Experience /><Skills /><Education /><Contact /></>}</main><Footer />
+    </div>
+  </LanguageContext.Provider>;
 }

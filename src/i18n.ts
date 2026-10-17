@@ -116,7 +116,7 @@ export const ui = {
   en: {
     skip: 'Skip to content', work: 'Work', about: 'About', experience: 'Experience', contact: 'Contact',
     linkedinAria: 'LinkedIn profile, opens in a new tab', openMenu: 'Open navigation', closeMenu: 'Close navigation',
-    languageLabel: 'Choose language', darkMode: 'Switch to dark mode', lightMode: 'Switch to light mode',
+    languageLabel: 'Choose language', darkMode: 'Switch to dark mode', lightMode: 'Switch to light mode', loading: 'Loading portfolio',
     heroEyebrow: 'COMPUTER ENGINEERING · AI · DATA', heroRole: 'AI-assisted systems · Data engineering · Software development',
     heroIntro: 'I’m a computer engineering master’s student in Germany. I work on AI-assisted modeling tools and data workflows, with experience in software development, validation, and technical project coordination.',
     viewProjects: 'View projects', downloadResume: 'Download résumé', contactMe: 'Contact me', location: 'Based in Germany',
@@ -167,7 +167,7 @@ export const ui = {
   de: {
     skip: 'Zum Inhalt springen', work: 'Projekte', about: 'Über mich', experience: 'Erfahrung', contact: 'Kontakt',
     linkedinAria: 'LinkedIn-Profil, öffnet in einem neuen Tab', openMenu: 'Navigation öffnen', closeMenu: 'Navigation schließen',
-    languageLabel: 'Sprache wählen', darkMode: 'Zum dunklen Modus wechseln', lightMode: 'Zum hellen Modus wechseln',
+    languageLabel: 'Sprache wählen', darkMode: 'Zum dunklen Modus wechseln', lightMode: 'Zum hellen Modus wechseln', loading: 'Portfolio wird geladen',
     heroEyebrow: 'COMPUTER ENGINEERING · KI · DATEN', heroRole: 'KI-gestützte Systeme · Data Engineering · Softwareentwicklung',
     heroIntro: 'Ich studiere Computer Engineering im Master in Deutschland. Ich arbeite an KI-gestützten Modellierungswerkzeugen und Daten-Workflows und bringe Erfahrung in Softwareentwicklung, Validierung und technischer Projektkoordination mit.',
     viewProjects: 'Projekte ansehen', downloadResume: 'Lebenslauf herunterladen', contactMe: 'Kontakt aufnehmen', location: 'Wohnort: Deutschland',
