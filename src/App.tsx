@@ -158,7 +158,7 @@ function Header({ onLanguageChange }: { onLanguageChange: (language: Language) =
     <div className="header-inner container">
       <a className="brand" href={homeHref('top')} onClick={close} aria-label={`${profile.name}, ${language === 'de' ? 'Startseite' : 'home'}`}><Mark /><span>Abhipsa <span className="brand-surname">Roy Choudhury</span></span></a>
       <nav id="primary-navigation" className={open ? 'nav open' : 'nav'} aria-label={language === 'de' ? 'Hauptnavigation' : 'Primary navigation'}>
-        <a href={homeHref('work')} onClick={close} aria-current={active === 'work' ? 'location' : undefined}>{t.work}</a><a href={homeHref('about')} onClick={close} aria-current={active === 'about' ? 'location' : undefined}>{t.about}</a><a href={homeHref('experience')} onClick={close} aria-current={active === 'experience' ? 'location' : undefined}>{t.experience}</a><a href={homeHref('contact')} onClick={close} aria-current={active === 'contact' ? 'location' : undefined}>{t.contact}</a>
+        <a href={homeHref('work')} onClick={close} aria-current={active === 'work' ? 'location' : undefined}>{t.work}</a><a href={homeHref('about')} onClick={close} aria-current={active === 'about' ? 'location' : undefined}>{t.about}</a><a href={homeHref('experience')} onClick={close} aria-current={active === 'experience' ? 'location' : undefined}>{t.experience}</a><a href="#contact" onClick={close} aria-current={active === 'contact' ? 'location' : undefined}>{t.contact}</a>
         <a className="nav-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria}><span>in</span><ArrowIcon diagonal /></a>
       </nav>
       <div className="language-switch" role="group" aria-label={t.languageLabel}><button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button><button type="button" lang="de" aria-label="Deutsch" aria-pressed={language === 'de'} onClick={() => onLanguageChange('de')}>DE</button></div>
@@ -271,11 +271,6 @@ function Education() {
   return <section className="education-section section-pad" aria-labelledby="education-heading"><div className="container"><SectionHeading id="education-heading" overline={t.educationOverline} title={t.educationTitle} /><div className="education-grid"><div className="education-card reveal"><span className="education-type">{t.currentStudies}</span><h3>{t.mastersDegree}</h3><p>{t.mastersUniversity}</p><span className="education-date">{t.mastersStart}</span></div><div className="education-card reveal"><span className="education-type">{t.foundation}</span><h3>{t.bachelorsDegree}</h3><p>{t.bachelorsUniversity}</p><span className="education-date">2018–2022</span></div><div className="education-card leadership-card reveal"><span className="education-type">{t.leadership}</span><h3>{t.vicePresident}</h3><p>Indische Studierenden Gesellschaft</p><span className="education-date">{t.studentLeadership}</span></div></div></div></section>;
 }
 
-function Contact() {
-  const t = useCopy();
-  return <section className="contact-section section-pad" id="contact" aria-labelledby="contact-heading"><div className="container contact-layout"><div className="reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.contactOverline}</span><h2 id="contact-heading">{t.contactTitleA}<br />{t.contactTitleB}<span>?</span></h2><p>{t.contactBody}</p></div><div className="contact-actions reveal"><a className="contact-email" href={`mailto:${profile.email}`}><span>{t.emailMe}</span><strong>{profile.email}</strong><ArrowIcon diagonal /></a><div className="social-links"><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowIcon diagonal /></a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowIcon diagonal /></a></div></div></div></section>;
-}
-
 function Footer() {
   const t = useCopy();
   const links = [
@@ -284,9 +279,9 @@ function Footer() {
     { label: t.footerSkills, href: homeHref('skills') },
     { label: t.footerProjects, href: homeHref('work') },
     { label: t.experience, href: homeHref('experience') },
-    { label: t.contact, href: homeHref('contact') },
+    { label: t.contact, href: '#contact' },
   ];
-  return <footer className="site-footer"><div className="container">
+  return <footer className="site-footer" id="contact"><div className="container">
     <div className="footer-inner">
       <div className="footer-about"><a className="footer-brand" href={homeHref('top')}>{profile.name}</a><p>{t.footerBio}</p></div>
       <nav className="footer-links" aria-label={t.footerQuickLinks}><h2>{t.footerQuickLinks}</h2>{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
@@ -370,7 +365,7 @@ export default function App() {
   return <LanguageContext.Provider value={language}>
     {isLoading && <div className="loading-screen" role="status" aria-live="polite"><div className="loading-content"><Mark /><span className="loading-name">Abhipsa Roy Choudhury</span><span className="loading-label">{ui[language].loading}</span><span className="loading-track" aria-hidden="true"><span /></span></div></div>}
     <div className={`site-shell${isLoading ? ' is-loading' : ''}`} aria-hidden={isLoading} inert={isLoading}>
-      <div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${scrollProgress})` }} /></div><a className="skip-link" href="#main">{ui[language].skip}</a><Header onLanguageChange={setLanguage} /><main id="main">{currentProject ? <ProjectPage project={currentProject} /> : <><Hero /><ProjectIndex /><About /><Experience /><Skills /><Education /><Contact /></>}</main><Footer />
+      <div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${scrollProgress})` }} /></div><a className="skip-link" href="#main">{ui[language].skip}</a><Header onLanguageChange={setLanguage} /><main id="main">{currentProject ? <ProjectPage project={currentProject} /> : <><Hero /><ProjectIndex /><About /><Experience /><Skills /><Education /></>}</main><Footer />
     </div>
   </LanguageContext.Provider>;
 }
