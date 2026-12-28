@@ -124,6 +124,7 @@ function Header({ onLanguageChange }: { onLanguageChange: (language: Language) =
   const t = useCopy();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(currentProjectId ? 'work' : 'top');
+  const [scrolled, setScrolled] = useState(Boolean(currentProjectId) || window.scrollY > 64);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -133,6 +134,13 @@ function Header({ onLanguageChange }: { onLanguageChange: (language: Language) =
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131a18' : '#f2f1eb');
     try { window.localStorage.setItem('portfolio-theme', theme); } catch { /* Storage may be unavailable. */ }
   }, [theme]);
+  useEffect(() => {
+    if (currentProjectId) return;
+    const update = () => setScrolled(window.scrollY > 64);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
   useEffect(() => {
     if (currentProjectId) return;
     const update = () => {
@@ -159,7 +167,7 @@ function Header({ onLanguageChange }: { onLanguageChange: (language: Language) =
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
-  return <header className="site-header">
+  return <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
     <div className="header-inner container">
       <a className="brand" href={homeHref('top')} onClick={close} aria-label={`${profile.name}, ${language === 'de' ? 'Startseite' : 'home'}`}><Mark /><span>Abhipsa <span className="brand-surname">Roy Choudhury</span></span></a>
       <nav id="primary-navigation" className={open ? 'nav open' : 'nav'} aria-label={language === 'de' ? 'Hauptnavigation' : 'Primary navigation'}>
@@ -181,6 +189,36 @@ function Hero() {
   const portraitRef = useRef<HTMLDivElement>(null);
   const portraitBoundsRef = useRef<DOMRect | null>(null);
   const [showScrollCue, setShowScrollCue] = useState(true);
+  const [typedRole, setTypedRole] = useState('');
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number;
+    let length = 0;
+    let deleting = false;
+    const tick = () => {
+      length += deleting ? -1 : 1;
+      setTypedRole(t.heroRole.slice(0, length));
+      if (length === t.heroRole.length) {
+        deleting = true;
+        timer = window.setTimeout(tick, 2200);
+      } else if (length === 0) {
+        deleting = false;
+        timer = window.setTimeout(tick, 500);
+      } else {
+        timer = window.setTimeout(tick, deleting ? 28 : 55);
+      }
+    };
+    const start = () => {
+      window.clearTimeout(timer);
+      length = 0;
+      deleting = false;
+      setTypedRole(reducedMotion.matches ? t.heroRole : '');
+      if (!reducedMotion.matches) timer = window.setTimeout(tick, 350);
+    };
+    start();
+    reducedMotion.addEventListener('change', start);
+    return () => { window.clearTimeout(timer); reducedMotion.removeEventListener('change', start); };
+  }, [t.heroRole]);
   useEffect(() => {
     const update = () => setShowScrollCue(window.scrollY < 120);
     update();
@@ -211,7 +249,7 @@ function Hero() {
       <div className="hero-copy">
         <div className="eyebrow hero-eyebrow"><span className="eyebrow-line" />{t.heroEyebrow}</div>
         <h1 id="hero-heading">Abhipsa <em>Roy Choudhury</em><span className="period">.</span></h1>
-        <p className="hero-role">{t.heroRole}</p>
+        <p className="hero-role" aria-label={t.heroRole}><span className="hero-role-placeholder" aria-hidden="true">{t.heroRole}</span><span className="hero-role-typed" aria-hidden="true">{typedRole}</span></p>
         <p className="hero-intro">{t.heroIntro}</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#work">{t.viewProjects} <ArrowIcon /></a>
@@ -392,6 +430,13 @@ export default function App() {
   const currentProject = localizedContent[language].projects.find(project => project.id === currentProjectId);
 
   useEffect(() => {
+    if (currentProjectId) return;
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
+
+  useEffect(() => {
     if (!isLoading) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -425,14 +470,27 @@ export default function App() {
 
   useEffect(() => {
     if (isLoading) return;
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return;
+    const navigation = window.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const reloadingHome = !currentProjectId && navigation?.type === 'reload';
+    const id = reloadingHome ? '' : decodeURIComponent(window.location.hash.slice(1));
     const frame = window.requestAnimationFrame(() => {
-      const target = document.getElementById(id);
-      if (!target) return;
-      document.querySelectorAll<HTMLElement>('.reveal').forEach(element => element.classList.add('visible'));
+      if (!id && currentProjectId) return;
+      if (reloadingHome && window.location.hash) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      }
       const previous = document.documentElement.style.scrollBehavior;
       document.documentElement.style.scrollBehavior = 'auto';
+      if (!id) {
+        window.scrollTo(0, 0);
+        document.documentElement.style.scrollBehavior = previous;
+        return;
+      }
+      const target = document.getElementById(id);
+      if (!target) {
+        document.documentElement.style.scrollBehavior = previous;
+        return;
+      }
+      document.querySelectorAll<HTMLElement>('.reveal').forEach(element => element.classList.add('visible'));
       target.scrollIntoView({ block: 'start', behavior: 'auto' });
       document.documentElement.style.scrollBehavior = previous;
     });
