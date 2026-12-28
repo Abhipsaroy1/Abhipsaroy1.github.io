@@ -21,6 +21,7 @@ export const profile = {
   email: 'abhipsaroy1104@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abhipsa-roy-choudhury-9b221a190/',
   github: 'https://github.com/Abhipsaroy1',
+  hackerrank: 'https://www.hackerrank.com/profile/abhipsaroy62',
   location: 'Based in Germany',
 };
 

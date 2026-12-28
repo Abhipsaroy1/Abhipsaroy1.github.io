@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { profile, projects, type Project } from './content';
-import { localizedContent, ui, type Language } from './i18n';
+import { interactiveCopy, localizedContent, ui, type Language } from './i18n';
 import './styles.css';
 
 const projectHref = (id: string) => `./${id}.html`;
@@ -107,12 +107,12 @@ function NetworkArt() {
   </svg>;
 }
 
-function ProjectVisual({ kind }: { kind: Project['visual'] }) {
+function ProjectVisual({ kind, activeStep = 0, onHotspotSelect }: { kind: Project['visual']; activeStep?: number; onHotspotSelect?: (step: number) => void }) {
   const t = useCopy();
   const language = useLanguage();
-  if (kind === 'syspilot') return <div className="project-visual visual-syspilot"><img src="./images/Syspilot.png" width="3164" height="1898" alt={t.sysPilotAlt} loading="lazy" /></div>;
+  if (kind === 'syspilot') return <div className="project-visual visual-syspilot"><img src="./images/Syspilot.png" width="3164" height="1898" alt={t.sysPilotAlt} loading="lazy" />{onHotspotSelect && interactiveCopy[language].syspilot.map((item, index) => <button key={item.title} className={`visual-hotspot hotspot-${index}${activeStep === index ? ' selected' : ''}`} type="button" aria-label={item.title} aria-pressed={activeStep === index} onClick={() => onHotspotSelect(index)}><span>{index + 1}</span></button>)}</div>;
   if (kind === 'unsupervised') return <div className="project-visual visual-unsupervised" role="region" aria-label={t.analysisRegion} tabIndex={0}><img src={language === 'de' ? './images/unsupervised-overview-de.svg' : './images/unsupervised-overview.svg'} width="720" height="420" alt={t.unsupervisedAlt} loading="lazy" /></div>;
-  return <div className={`project-visual visual-${kind}`} role="region" aria-label={t.diagramRegion} tabIndex={0}>
+  return <div className={`project-visual visual-${kind} explore-step-${activeStep}`} role="region" aria-label={t.diagramRegion} tabIndex={0}>
     {kind === 'ais' && <AisArt />}
     {kind === 'stl' && <StlArt />}
     {kind === 'network' && <NetworkArt />}
@@ -177,6 +177,35 @@ function Header({ onLanguageChange }: { onLanguageChange: (language: Language) =
 
 function Hero() {
   const t = useCopy();
+  const language = useLanguage();
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const portraitBoundsRef = useRef<DOMRect | null>(null);
+  const [showScrollCue, setShowScrollCue] = useState(true);
+  useEffect(() => {
+    const update = () => setShowScrollCue(window.scrollY < 120);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  const movePortrait = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const element = portraitRef.current;
+    if (!element) return;
+    const bounds = portraitBoundsRef.current ?? element.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    element.style.setProperty('--portrait-rotate-x', `${(-y * 14).toFixed(2)}deg`);
+    element.style.setProperty('--portrait-rotate-y', `${(x * 14).toFixed(2)}deg`);
+    element.style.setProperty('--portrait-shift-x', `${(x * 18).toFixed(1)}px`);
+    element.style.setProperty('--portrait-shift-y', `${(y * 18).toFixed(1)}px`);
+  };
+  const resetPortrait = () => {
+    portraitBoundsRef.current = null;
+    portraitRef.current?.style.setProperty('--portrait-rotate-x', '0deg');
+    portraitRef.current?.style.setProperty('--portrait-rotate-y', '0deg');
+    portraitRef.current?.style.setProperty('--portrait-shift-x', '0px');
+    portraitRef.current?.style.setProperty('--portrait-shift-y', '0px');
+  };
   return <section className="hero" id="top" aria-labelledby="hero-heading">
     <div className="hero-inner container">
       <div className="hero-copy">
@@ -191,11 +220,12 @@ function Hero() {
         </div>
         <p className="hero-location"><span className="location-dot" /><span>{t.location}</span><span className="hero-socials"><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria} title="GitHub"><SocialIcon kind="github" /></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria} title="LinkedIn"><SocialIcon kind="linkedin" /></a><a href={`mailto:${profile.email}`} aria-label={t.emailMe} title={t.emailMe}><SocialIcon kind="mail" /></a></span></p>
       </div>
-      <div className="hero-portrait">
+      <div ref={portraitRef} className="hero-portrait" onPointerEnter={event => { if (event.pointerType === 'mouse') portraitBoundsRef.current = event.currentTarget.getBoundingClientRect(); }} onPointerMove={movePortrait} onPointerLeave={resetPortrait}>
         <img src="./images/abhipsa-roy-choudhury.png" alt="Abhipsa Roy Choudhury" width="1254" height="1254" fetchPriority="high" />
         <p className="portrait-badge">{t.availability}</p>
       </div>
     </div>
+    <a className={`hero-scroll-cue${showScrollCue ? '' : ' is-hidden'}`} href="#work" aria-label={interactiveCopy[language].scrollCue}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v15m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
   </section>;
 }
 
@@ -219,17 +249,36 @@ function ProjectIndex() {
   </section>;
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
-  return <div className="detail"><h4>{label}</h4><p>{value}</p></div>;
+function Detail({ label, value, id }: { label: string; value: string; id: string }) {
+  return <div className="detail story-detail" id={id}><h4>{label}</h4><p>{value}</p></div>;
 }
 
 function CaseStudy({ project }: { project: Project }) {
   const t = useCopy();
   const language = useLanguage();
+  const c = interactiveCopy[language];
+  const [activeVisualStep, setActiveVisualStep] = useState(0);
+  const [activeStory, setActiveStory] = useState(0);
+  const storyIds = ['problem', 'architecture', 'features', 'challenge', 'solution'].map(step => `${project.id}-${step}`);
+  const visualSteps = project.visual === 'unsupervised' ? null : c[project.visual];
+  useEffect(() => {
+    const update = () => {
+      let current = 0;
+      storyIds.forEach((id, index) => {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= window.innerHeight * .58) current = index;
+      });
+      setActiveStory(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, [project.id]);
   return <article className="case-study" id={project.id} aria-labelledby={`${project.id}-title`}>
     <div className="case-study-top reveal"><div><span className="case-number">{t.caseStudy} {project.number} / {String(projects.length).padStart(2, '0')}</span><h1 id={`${project.id}-title`}>{project.title}</h1><p>{project.summary}</p></div><div className="case-tags" aria-label={language === 'de' ? 'Technologien' : 'Technologies'}>{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
-    <figure className={`case-figure reveal${project.visual === 'unsupervised' ? ' case-figure-unsupervised' : project.visual === 'syspilot' ? ' case-figure-syspilot' : ''}`}><ProjectVisual kind={project.visual} /><figcaption>{project.visual === 'syspilot' ? t.sysPilotCaption : project.visual === 'unsupervised' ? t.unsupervisedCaption : `${t.diagramCaption} · ${project.visual === 'network' ? t.topologyCaption : t.notScreenshot}`}{project.visual !== 'syspilot' && <span className="mobile-hint"> · {t.diagramHint}</span>}</figcaption></figure>
-    <div className="case-body reveal"><div className="case-sticky"><span className="case-label">{t.story}</span><p>{t.storyA}<br />{t.storyB}<span>.</span></p>{project.link && <a className="text-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}<ArrowIcon diagonal /></a>}</div><div className="detail-grid"><div className="detail detail-intro"><p>{project.overview}</p></div><Detail label={t.problem} value={project.problem} /><Detail label={t.architecture} value={project.architecture} /><div className="detail detail-features"><h4>{t.keyFeatures}</h4><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div><Detail label={t.challenge} value={project.challenge} /><Detail label={t.solution} value={project.solution} /></div></div>
+    <figure className={`case-figure reveal${project.visual === 'unsupervised' ? ' case-figure-unsupervised' : project.visual === 'syspilot' ? ' case-figure-syspilot' : ''}`}><ProjectVisual kind={project.visual} activeStep={activeVisualStep} onHotspotSelect={project.visual === 'syspilot' ? setActiveVisualStep : undefined} /><figcaption>{project.visual === 'syspilot' ? t.sysPilotCaption : project.visual === 'unsupervised' ? t.unsupervisedCaption : `${t.diagramCaption} · ${project.visual === 'network' ? t.topologyCaption : t.notScreenshot}`}{project.visual !== 'syspilot' && <span className="mobile-hint"> · {t.diagramHint}</span>}</figcaption>{visualSteps && <div className="visual-explorer"><div className="visual-explorer-heading"><strong>{c.exploreVisual}</strong><span>{project.visual === 'syspilot' ? c.screenshotHint : c.diagramHint}</span></div><div className="visual-step-buttons" role="group" aria-label={c.exploreVisual}>{visualSteps.map((step, index) => <button key={step.title} type="button" className={activeVisualStep === index ? 'selected' : ''} aria-pressed={activeVisualStep === index} onClick={() => setActiveVisualStep(index)}><span>0{index + 1}</span>{step.title}</button>)}</div><p className="visual-step-description" aria-live="polite">{visualSteps[activeVisualStep].description}</p></div>}</figure>
+    <div className="case-body reveal"><div className="case-sticky"><span className="case-label">{t.story}</span><p>{t.storyA}<br />{t.storyB}<span>.</span></p><nav className="story-nav" aria-label={t.story}>{c.storySteps.map((step, index) => <button key={step} type="button" className={activeStory === index ? 'selected' : ''} aria-current={activeStory === index ? 'step' : undefined} onClick={() => { setActiveStory(index); document.getElementById(storyIds[index])?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }}><span>0{index + 1}</span>{step}</button>)}</nav>{project.link && <a className="text-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}<ArrowIcon diagonal /></a>}</div><div className="detail-grid"><div className="detail detail-intro"><p>{project.overview}</p></div><Detail id={storyIds[0]} label={t.problem} value={project.problem} /><Detail id={storyIds[1]} label={t.architecture} value={project.architecture} /><div className="detail detail-features story-detail" id={storyIds[2]}><h4>{t.keyFeatures}</h4><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div><Detail id={storyIds[3]} label={t.challenge} value={project.challenge} /><Detail id={storyIds[4]} label={t.solution} value={project.solution} /></div></div>
     {project.visual === 'ais' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label={t.voyageRegion} tabIndex={0}><img src="./images/voyage-reconstructed-legs.jpg" width="1043" height="563" alt={t.voyageAlt} loading="lazy" /></div><figcaption>{t.voyageCaption}<span className="mobile-hint"> {t.tableHint}</span></figcaption></figure>}
     {project.visual === 'unsupervised' && <figure className="evidence-figure cluster-figure reveal"><div className="chart-scroll" role="region" aria-label={t.clusterRegion} tabIndex={0}><img src="./images/unsupervised-clusters.png" width="840" height="840" alt={t.clusterAlt} loading="lazy" /></div><figcaption>{t.clusterCaption}<span className="mobile-hint"> {t.plotHint}</span></figcaption></figure>}
     {project.visual === 'network' && <figure className="evidence-figure reveal"><div className="chart-scroll" role="region" aria-label={t.networkRegion} tabIndex={0}><img src="./images/network-routing-throughput.png" width="1800" height="960" alt={t.networkAlt} loading="lazy" /></div><figcaption>{t.networkCaptionA} <a href="https://github.com/Abhipsaroy1/Advanced-Networked-System/blob/main/lab2/results/ANS%20Lab2.pdf" target="_blank" rel="noopener noreferrer">{t.networkCaptionLink}</a>. {t.networkCaptionB}<span className="mobile-hint"> {t.chartHint}</span></figcaption></figure>}
@@ -266,9 +315,20 @@ function Experience() {
 
 function Skills() {
   const t = useCopy();
-  const { skillGroups } = localizedContent[useLanguage()];
+  const language = useLanguage();
+  const c = interactiveCopy[language];
+  const { skillGroups, projects: shownProjects } = localizedContent[language];
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const evidenceBySkill: Record<string, { kind: 'project'; id: string } | { kind: 'practice' }> = {
+    '0-0': { kind: 'project', id: 'ais' }, '0-1': { kind: 'practice' }, '0-2': { kind: 'practice' },
+    '1-1': { kind: 'project', id: 'ais' },
+    '2-1': { kind: 'project', id: 'syspilot' }, '2-2': { kind: 'project', id: 'syspilot' },
+    '3-0': { kind: 'project', id: 'networked-systems' }, '3-1': { kind: 'project', id: 'networked-systems' },
+    '3-2': { kind: 'project', id: 'networked-systems' }, '3-4': { kind: 'project', id: 'networked-systems' },
+    '3-5': { kind: 'project', id: 'networked-systems' },
+  };
   const onTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number;
     if (event.key === 'ArrowRight') nextIndex = (index + 1) % skillGroups.length;
@@ -278,13 +338,18 @@ function Skills() {
     else return;
     event.preventDefault();
     setSelectedIndex(nextIndex);
+    setSelectedSkill(null);
     tabRefs.current[nextIndex]?.focus();
   };
   const selectedGroup = skillGroups[selectedIndex];
+  const selectedEvidence = selectedSkill ? evidenceBySkill[selectedSkill] : null;
+  const evidenceProject = selectedEvidence?.kind === 'project' ? shownProjects.find(project => project.id === selectedEvidence.id) : null;
   return <section className="skills-section section-pad" id="skills" aria-labelledby="skills-heading"><div className="container">
     <div className="skills-intro reveal"><span className="eyebrow"><span className="eyebrow-line" />{t.skillsOverline}</span><h2 id="skills-heading">{t.skillsTitleA} <em>{t.skillsTitleB}</em></h2><p>{t.skillsIntro}</p></div>
-    <div className="skill-tabs" role="tablist" aria-label={t.skillsTabsLabel}>{skillGroups.map((group, index) => <button key={group.title} ref={node => { tabRefs.current[index] = node; }} type="button" id={`skill-tab-${index}`} role="tab" aria-selected={selectedIndex === index} aria-controls="skill-panel" tabIndex={selectedIndex === index ? 0 : -1} onClick={() => setSelectedIndex(index)} onKeyDown={event => onTabKeyDown(event, index)}>{group.title}</button>)}</div>
-    <div className="skill-cards" id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${selectedIndex}`} tabIndex={0}>{selectedGroup.skills.map((skill, index) => <div className="skill-card" key={skill}><span className="skill-card-icon" aria-hidden="true">{selectedIndex === 0 ? '</>' : selectedIndex === 1 ? '{ }' : selectedIndex === 2 ? '✦' : '⌘'}</span><h3>{skill}</h3><span className="skill-card-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>)}</div>
+    <div className="skill-tabs" role="tablist" aria-label={t.skillsTabsLabel}>{skillGroups.map((group, index) => <button key={group.title} ref={node => { tabRefs.current[index] = node; }} type="button" id={`skill-tab-${index}`} role="tab" aria-selected={selectedIndex === index} aria-controls="skill-panel" tabIndex={selectedIndex === index ? 0 : -1} onClick={() => { setSelectedIndex(index); setSelectedSkill(null); }} onKeyDown={event => onTabKeyDown(event, index)}>{group.title}</button>)}</div>
+    <div className="skill-cards" id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${selectedIndex}`} tabIndex={0}>{selectedGroup.skills.map((skill, index) => { const key = `${selectedIndex}-${index}`; const content = <><span className="skill-card-icon" aria-hidden="true">{selectedIndex === 0 ? '</>' : selectedIndex === 1 ? '{ }' : selectedIndex === 2 ? '✦' : '⌘'}</span><span className="skill-card-name">{skill}</span><span className="skill-card-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></>; return evidenceBySkill[key] ? <button className={`skill-card skill-card-action${selectedSkill === key ? ' selected' : ''}`} key={key} type="button" aria-pressed={selectedSkill === key} onClick={() => setSelectedSkill(key)}>{content}</button> : <div className="skill-card" key={key}>{content}</div>; })}</div>
+    <div className="skill-evidence" aria-live="polite">{selectedEvidence ? <><span className="skill-evidence-label">{selectedEvidence.kind === 'practice' ? c.codingPractice : c.appliedWork}</span><strong>{selectedEvidence.kind === 'practice' ? selectedGroup.skills[Number(selectedSkill?.split('-')[1])] : evidenceProject?.title}</strong><a href={selectedEvidence.kind === 'practice' ? profile.hackerrank : projectHref(evidenceProject?.id ?? '')} target={selectedEvidence.kind === 'practice' ? '_blank' : undefined} rel={selectedEvidence.kind === 'practice' ? 'noopener noreferrer' : undefined}>{selectedEvidence.kind === 'practice' ? c.viewProfile : c.seeCaseStudy}<ArrowIcon diagonal /></a></> : <p>{c.skillPrompt}</p>}</div>
+    <div className="coding-practice reveal"><div><span className="eyebrow"><span className="eyebrow-line" />HACKERRANK</span><h3>{c.practiceTitle}</h3><p>{c.practiceIntro}</p><a className="text-link" href={profile.hackerrank} target="_blank" rel="noopener noreferrer">{c.viewProfile}<ArrowIcon diagonal /></a></div><div className="practice-badges">{['Java', 'SQL'].map(skill => <a key={skill} href={profile.hackerrank} target="_blank" rel="noopener noreferrer" aria-label={`${skill} ${c.badge} — ${c.viewProfile}`}><span className="practice-badge-icon" aria-hidden="true">{skill === 'Java' ? '{ }' : '⌁'}</span><strong>{skill}</strong><span>{c.badge}</span><ArrowIcon diagonal /></a>)}</div></div>
   </div></section>;
 }
 
@@ -311,6 +376,7 @@ function Footer() {
         <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.githubAria}><SocialIcon kind="github" /></a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria}><SocialIcon kind="linkedin" /></a>
         <a href={`mailto:${profile.email}`} aria-label={t.emailMe}><SocialIcon kind="mail" /></a>
+        <a className="footer-hackerrank" href={profile.hackerrank} target="_blank" rel="noopener noreferrer" aria-label="HackerRank profile">HR</a>
       </div></div>
     </div>
     <div className="footer-bottom">© {new Date().getFullYear()} {profile.name}. {t.footerRights}</div>
