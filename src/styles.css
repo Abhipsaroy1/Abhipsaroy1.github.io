@@ -83,8 +83,8 @@ h2 em { font-style: normal; color: #8a9080; }
 .hero-inner { z-index: 1; flex: 1; min-height: 690px; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 100px; position: relative; padding-top: 85px; padding-bottom: 85px; }
 .hero-copy { position: relative; z-index: 2; }
 .hero-eyebrow { color: #657155; }
-.hero h1 { max-width: 620px; margin: 22px 0 26px; font: 700 clamp(42px, 4.2vw, 60px)/1.08 var(--display); letter-spacing: -.02em; }
-.hero h1 em { color: #779456; font-style: normal; }
+.hero h1 { max-width: 620px; margin: 22px 0 26px; font: 700 clamp(42px, 4.2vw, 60px)/1.18 var(--display); letter-spacing: -.02em; }
+.hero h1 em { color: #779456; font-style: normal; padding-bottom: .12em; }
 .hero h1 .period { color: #779456; }
 html:not([data-theme='dark']) .hero h1 { color: #173047; }
 html:not([data-theme='dark']) .hero h1 em { color: #176c73; background: linear-gradient(100deg,#176c73 0%,#8a4f2a 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -368,7 +368,9 @@ html[data-theme='dark'] .hero-eyebrow,html[data-theme='dark'] .hero-role { color
 html[data-theme='dark'] .hero { background: linear-gradient(112deg,#1b4434 0%,#173b30 48%,#112a24 100%); }
 html[data-theme='dark'] .hero::before { background: none; }
 html[data-theme='dark'] .hero::after { background-image: radial-gradient(circle, #82ae8c76 .65px, transparent .9px); opacity: .22; }
-html[data-theme='dark'] .hero h1 em,html[data-theme='dark'] .hero h1 .period { color: #c5e59a; }
+html[data-theme='dark'] .hero h1 { color: #f3f6f0; }
+html[data-theme='dark'] .hero h1 em { color: #9ce4d0; background: linear-gradient(100deg,#9ce4d0 0%,#f1bd8b 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+html[data-theme='dark'] .hero h1 .period { color: #f1bd8b; }
 html[data-theme='dark'] .button-primary:hover { background: #c5e59a; color: #1c261b; }
 html[data-theme='dark'] .button-outline { border-color: #667766; }
 html[data-theme='dark'] .button-outline:hover { background: #2b3a2f; }
